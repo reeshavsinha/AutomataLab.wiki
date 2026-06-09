@@ -2,7 +2,7 @@
 
 ## Current Status
 
-AutomataLab is currently in active development, successfully functioning as a cross-platform desktop application powered by Tauri and React. The core engine is capable of simulating finite state machines with a highly interactive, node-based visual interface.
+AutomataLab is currently in active development, successfully functioning as a cross-platform desktop application powered by Tauri and React. The core engine is capable of simulating finite state machines and pushdown automata with a highly interactive, node-based visual interface.
 
 ### Implemented Features
 
@@ -10,11 +10,15 @@ AutomataLab is currently in active development, successfully functioning as a cr
     *   Deterministic Finite Automata (DFA)
     *   Non-Deterministic Finite Automata (NFA)
     *   Epsilon-NFA (e-NFA)
+    *   Deterministic Pushdown Automata (DPDA)
+    *   Non-Deterministic Pushdown Automata (NPDA)
 *   **Visual Editor:**
     *   Drag-and-drop canvas for placing states and mapping transitions.
     *   Live validation of the defined alphabet and state connections.
+    *   Live stack panel with push/pop animations for PDAs.
+    *   Status-coloured computation-tree viewer for exploring all branches of a non-deterministic run.
 *   **Simulation Engine:**
-    *   Step-by-step execution to inspect state changes.
+    *   Step-by-step execution to inspect state and stack changes.
     *   Continuous execution with customizable playback speeds.
     *   Full support for non-deterministic branching computations.
 *   **Application Features:**
@@ -25,12 +29,9 @@ AutomataLab is currently in active development, successfully functioning as a cr
 
 ## Project Roadmap and Future Direction
 
-The primary goal of AutomataLab is to evolve from a finite automata simulator into a comprehensive visual learning environment for all levels of computational theory. The next major milestones focus on expanding the types of computational models supported and enhancing the analytical tools available to users.
+The primary goal of AutomataLab is to evolve from a finite automata and pushdown automata simulator into a comprehensive visual learning environment for all levels of computational theory. The next major milestones focus on expanding the types of computational models supported and enhancing the analytical tools available to users.
 
 ### Phase 1: Advanced Computational Models
-*   **Pushdown Automata (PDA):**
-    *   Implement stack memory logic in the simulation engine.
-    *   Introduce UI components for visual stack representation and push/pop animations.
 *   **Turing Machines (TM):**
     *   Implement an infinite tape memory model.
     *   Introduce UI components for tape visualization and read/write head movement.
