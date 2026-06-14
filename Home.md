@@ -1,46 +1,58 @@
-# AutomataLab Project Status and Roadmap
+# AutomataLab Wiki
 
-## Current Status
+**AutomataLab** is a modern, fast, cross-platform desktop application for **designing, simulating, and testing automata across the Chomsky hierarchy** — from finite automata all the way up to Turing machines. It pairs an interactive, node‑based visual canvas with a rigorous, theory‑faithful simulation engine.
 
-AutomataLab is currently in active development, successfully functioning as a cross-platform desktop application powered by Tauri and React. The core engine is capable of simulating finite state machines and pushdown automata with a highly interactive, node-based visual interface.
+Built with **Tauri + React + TypeScript**, it runs natively on **Windows, macOS, and Linux**, and also ships as a **[web build](https://reeshavsinha.github.io/AutomataLab/)** on GitHub Pages.
 
-### Implemented Features
+> **Current version: v3.0.0** — see the [Roadmap](Roadmap) for what's next and the [full changelog](https://github.com/reeshavsinha/AutomataLab/blob/main/CHANGELOG.md).
 
-*   **Supported Machine Types:**
-    *   Deterministic Finite Automata (DFA)
-    *   Non-Deterministic Finite Automata (NFA)
-    *   Epsilon-NFA (e-NFA)
-    *   Deterministic Pushdown Automata (DPDA)
-    *   Non-Deterministic Pushdown Automata (NPDA)
-*   **Visual Editor:**
-    *   Drag-and-drop canvas for placing states and mapping transitions.
-    *   Live validation of the defined alphabet and state connections.
-    *   Live stack panel with push/pop animations for PDAs.
-    *   Status-coloured computation-tree viewer for exploring all branches of a non-deterministic run.
-*   **Simulation Engine:**
-    *   Step-by-step execution to inspect state and stack changes.
-    *   Continuous execution with customizable playback speeds.
-    *   Full support for non-deterministic branching computations.
-*   **Application Features:**
-    *   Multi-tab interface to work on multiple automata simultaneously.
-    *   Native OS file dialogs for saving and loading projects as `.autolab.json` configurations.
-    *   Cross-platform builds available for Windows, macOS, and Linux.
-    *   Integrated over-the-air update system.
+---
 
-## Project Roadmap and Future Direction
+## What can it do?
 
-The primary goal of AutomataLab is to evolve from a finite automata and pushdown automata simulator into a comprehensive visual learning environment for all levels of computational theory. The next major milestones focus on expanding the types of computational models supported and enhancing the analytical tools available to users.
+- **Seven machine types** covering the whole Chomsky hierarchy: **DFA, NFA, ε‑NFA, DPDA, NPDA, TM, LBA** — including **multi‑tape** Turing machines.
+- **Interactive canvas** — drag‑and‑drop states, draw transitions from a hover *connection dot*, and tidy diagrams with one‑click **ELK auto‑layout**.
+- **Live simulation** — step forward/back or play continuously at adjustable speed, watching the active states, **stack** (PDA), or **tape** (TM/LBA) update in real time.
+- **Computation tree / trellis** — visualise every branch of a nondeterministic run, colour‑coded by status.
+- **Transition (δ) table editor**, **data export** (CSV / LaTeX / JSON), and a **batch test runner** with `accept:` / `reject:` expectations.
+- **Real‑time validation** with declared input (Σ) and stack/tape (Γ) alphabets, plus a one‑click **Complete DFA** fix.
+- **Desktop niceties** — multi‑tab editing, native save/load of `.autolab.json` files, light/dark themes, and over‑the‑air auto‑updates.
 
-### Phase 1: Advanced Computational Models
-*   **Turing Machines (TM):**
-    *   Implement an infinite tape memory model.
-    *   Introduce UI components for tape visualization and read/write head movement.
+---
 
-### Phase 2: Analytical and Educational Tools
-*   **Machine Conversion:** Implement automated tools to convert an NFA to a DFA.
-*   **State Minimization:** Implement algorithms to optimize and minimize DFA states.
-*   **Regex Integration:** Allow users to generate a DFA/NFA directly from a Regular Expression, and vice versa.
+## Start here
 
-### Phase 3: Export and Accessibility
-*   **Visual Exports:** Add functionality to export the current canvas as a PNG, JPG, or SVG for use in assignments and presentations.
-*   **Web Version Parity:** Ensure that the core simulation engine remains completely decoupled from Tauri, allowing for a fully functional web-browser version of AutomataLab in the future.
+| If you want to… | Read |
+|---|---|
+| Install the app or build from source | **[Getting Started](Getting-Started)** |
+| Learn the editor, panels, and workflow | **[User Guide](User-Guide)** |
+| Understand the machine models | **[Machine Types](Machine-Types)** |
+| Run and debug a simulation | **[Simulation](Simulation)** |
+| Test many strings at once / export data | **[Transition Table & Data Tools](Transition-Table-and-Data-Tools)** |
+| Hand‑write or generate a machine file | **[File Format](File-Format)** |
+| Hack on the codebase | **[Architecture](Architecture)** |
+
+---
+
+## Full page index
+
+- **[Getting Started](Getting-Started)** — download, install, build from source, your first machine.
+- **[User Guide](User-Guide)** — canvas, tools, editing, panels, files, tabs, shortcuts.
+- **[Machine Types](Machine-Types)** — the Chomsky hierarchy and how each model behaves.
+  - **[Finite Automata](Finite-Automata)** — DFA, NFA, ε‑NFA.
+  - **[Pushdown Automata](Pushdown-Automata)** — DPDA, NPDA, the stack.
+  - **[Turing Machines & LBA](Turing-Machines-and-LBA)** — tape, multi‑tape, reject states, bounded heads.
+- **[Simulation](Simulation)** — controls, tape/stack panels, computation tree vs. trellis, loop guard.
+- **[Validation & Alphabets](Validation-and-Alphabets)** — warnings vs. errors, Σ and Γ, Complete DFA.
+- **[Transition Table & Data Tools](Transition-Table-and-Data-Tools)** — δ‑table, export, batch runner.
+- **[File Format](File-Format)** — the `.autolab.json` schema.
+- **[Keyboard Shortcuts](Keyboard-Shortcuts)** — every shortcut at a glance.
+- **[Architecture](Architecture)** — tech stack, engine design, how to add a machine type.
+- **[FAQ & Troubleshooting](FAQ-and-Troubleshooting)** — common questions and fixes.
+- **[Roadmap](Roadmap)** — shipped milestones and what's planned.
+
+---
+
+## License
+
+AutomataLab is released under the [MIT License](https://github.com/reeshavsinha/AutomataLab/blob/main/LICENSE).
