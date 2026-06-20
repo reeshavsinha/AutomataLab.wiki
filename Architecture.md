@@ -21,7 +21,7 @@ This page is for contributors. It explains the tech stack, how the code is organ
 The single most important principle is that the **simulation engine is pure TypeScript with no dependency on React, the DOM, or Tauri.** This buys three things:
 
 1. **Testability** — engines are unit‑tested directly (the suite has 200+ tests).
-2. **A web build** — because nothing in the engine needs Tauri, the same code ships as a [GitHub Pages web app](https://reeshavsinha.github.io/AutomataLab/). Tauri plugins are **dynamically imported** so the web bundle never pulls in native‑only code.
+2. **A web build** — because nothing in the engine needs Tauri, the same code ships as a [Vercel web app](https://automata-lab-sim.vercel.app). Tauri plugins are **dynamically imported** so the web bundle never pulls in native‑only code.
 3. **Reuse** — the interactive simulator, the **batch runner**, and the **exporters** all run the *same* engine via a headless run‑to‑completion path, so results never diverge.
 
 ## Directory map
@@ -68,7 +68,7 @@ src-tauri/           # Rust shell + tauri.conf.json
 
 ## Continuous integration
 
-- **`deploy.yml`** — on every push to `main`, builds the web frontend with `--base=/AutomataLab/` and deploys it to **GitHub Pages**.
+- **Vercel deployment** — web deployments are handled via Vercel for the live simulator.
 - **`release.yml`** — on a pushed **`v*` tag**, builds signed installers for Windows/macOS/Linux via `tauri-action`, then publishes a **GitHub Release** whose notes are extracted from the top section of **`CHANGELOG.md`**. A follow‑up job mirrors the updater manifest to `updater.json` for the auto‑updater.
 
 See **[CONTRIBUTING.md](https://github.com/reeshavsinha/AutomataLab/blob/main/CONTRIBUTING.md)** for contribution guidelines.

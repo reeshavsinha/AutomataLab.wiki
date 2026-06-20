@@ -6,7 +6,7 @@
 Yes — AutomataLab is released under the [MIT License](https://github.com/reeshavsinha/AutomataLab/blob/main/LICENSE).
 
 **Do I have to install it?**
-No. There's a [web build](https://reeshavsinha.github.io/AutomataLab/) with the same engine. The desktop app adds native file dialogs and auto‑updates.
+No. There's a [web build](https://automata-lab-sim.vercel.app) with the same engine. The desktop app adds native file dialogs and auto‑updates.
 
 **Where are my files stored?**
 Wherever you save them — machines are plain `.autolab.json` files (see **[File Format](File-Format)**). Nothing is uploaded anywhere.
@@ -14,7 +14,7 @@ Wherever you save them — machines are plain `.autolab.json` files (see **[File
 ## Editing
 
 **The canvas seems frozen — I can't add or delete states.**
-This was a bug fixed in **v3.0.0**. Editing is intentionally locked **only while a simulation is actively running**. If a run has *finished* (Accepted / Rejected / Stuck), the diagram is fully editable again; your first edit clears the result and returns to **Idle**. If you're on an older build, press **R** (Reset) first, or update to v3.0.0+.
+This was a bug fixed in an older release. Editing is intentionally locked **only while a simulation is actively running**. If a run has *finished* (Accepted / Rejected / Stuck), the diagram is fully editable again; your first edit clears the result and returns to **Idle**. If you're on an older build, press **R** (Reset) first, or update to the latest version (v4.1.0+).
 
 **Delete doesn't remove a state.**
 Make sure the element is selected (click it first) and that a run isn't in progress. You can also right‑click → Delete.

@@ -18,7 +18,7 @@ The app is signed for updates but may not be notarized/code‑signed for the OS 
 
 ## 2. Try it in the browser
 
-Prefer not to install anything? A web build runs at **<https://reeshavsinha.github.io/AutomataLab/>**. The simulation engine is identical to the desktop app; only native features (OS file dialogs, auto‑update) differ — in the browser, saving/loading uses file download/upload instead.
+Prefer not to install anything? A web build runs at **<https://automata-lab-sim.vercel.app>**. The simulation engine is identical to the desktop app; only native features (OS file dialogs, auto‑update) differ — in the browser, saving/loading uses file download/upload instead.
 
 ## 3. Build from source
 

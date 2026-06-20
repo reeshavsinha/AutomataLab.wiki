@@ -4,6 +4,11 @@ AutomataLab's goal is to grow from an automata simulator into a complete **visua
 
 ## Shipped
 
+### v4.x — algorithms & export ✅
+- **NFA → DFA conversion** (subset construction) and **DFA minimisation**.
+- **Image export** of the diagram as **PNG / SVG**.
+- Step player, ε-inserter, and improved edge routing.
+
 ### v3.0.0 — the Chomsky hierarchy is complete ✅
 - **Turing Machines** and **Linear‑Bounded Automata** with a live tape panel, reject states, a configurable blank symbol, and a step‑limit loop guard.
 - **Multi‑tape** Turing machines.
@@ -23,12 +28,9 @@ AutomataLab's goal is to grow from an automata simulator into a complete **visua
 ## Planned
 
 ### Analytical & educational tools
-- **NFA → DFA conversion** (subset construction).
-- **DFA minimisation**.
 - **Regex integration** — generate an NFA/DFA from a regular expression (and ideally back).
 
 ### Visual exports & reach
-- **Image export** of the diagram as **PNG / SVG** for assignments and slides (the *data* exports — CSV/LaTeX/JSON — already ship in v3.0.0).
 - Continued **web‑version parity**, leveraging the UI‑independent engine.
 
 > Have an idea or a request? Open an issue on the [tracker](https://github.com/reeshavsinha/AutomataLab/issues).
