@@ -21,7 +21,7 @@ This page is for contributors. It explains the tech stack, how the code is organ
 The single most important principle is that the **simulation engine is pure TypeScript with no dependency on React, the DOM, or Tauri.** This buys three things:
 
 1. **Testability** — engines are unit‑tested directly (the suite has 200+ tests).
-2. **A web build** — because nothing in the engine needs Tauri, the same code ships as a [Vercel web app](https://automata-lab-sim.vercel.app). Tauri plugins are **dynamically imported** so the web bundle never pulls in native‑only code.
+2. **A web build** — because nothing in the engine needs Tauri, the same code ships as a [Vercel web app](https://automata-lab-one.vercel.app). Tauri plugins are **dynamically imported** so the web bundle never pulls in native‑only code.
 3. **Reuse** — the interactive simulator, the **batch runner**, and the **exporters** all run the *same* engine via a headless run‑to‑completion path, so results never diverge.
 
 ## Directory map

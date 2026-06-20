@@ -6,7 +6,7 @@
 Yes — AutomataLab is released under the [MIT License](https://github.com/reeshavsinha/AutomataLab/blob/main/LICENSE).
 
 **Do I have to install it?**
-No. There's a [web build](https://automata-lab-sim.vercel.app) with the same engine. The desktop app adds native file dialogs and auto‑updates.
+No. There's a [web build](https://automata-lab-one.vercel.app) with the same engine. The desktop app adds native file dialogs and auto‑updates.
 
 **Where are my files stored?**
 Wherever you save them — machines are plain `.autolab.json` files (see **[File Format](File-Format)**). Nothing is uploaded anywhere.
