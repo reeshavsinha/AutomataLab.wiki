@@ -2,7 +2,7 @@
 
 **AutomataLab** is a modern, fast, cross-platform desktop application for **designing, simulating, and testing automata across the Chomsky hierarchy** — from finite automata all the way up to Turing machines. It pairs an interactive, node‑based visual canvas with a rigorous, theory‑faithful simulation engine.
 
-Built with **Tauri + React + TypeScript**, it runs natively on **Windows, macOS, and Linux**, and also ships as a **[web build](https://automata-lab-one.vercel.app)** on Vercel.
+Built with **Tauri + React + TypeScript**, it runs natively on **Windows, macOS, and Linux**, and also ships as a **[web build](https://automata-lab-sim.vercel.app)** on Vercel.
 
 > **Current version: v4.1.0** — see the [Roadmap](Roadmap) for what's next and the [full changelog](https://github.com/reeshavsinha/AutomataLab/blob/main/CHANGELOG.md).
 
