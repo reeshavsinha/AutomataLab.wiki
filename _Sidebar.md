@@ -21,6 +21,8 @@
 
 **Project**
 - [Architecture](Architecture)
+- [Decision Log](Decision-Log)
+- [Contributing Guide](Contributing-Guide)
 - [FAQ & Troubleshooting](FAQ-and-Troubleshooting)
 - [Roadmap](Roadmap)
 - [Changelog](https://github.com/reeshavsinha/AutomataLab/blob/main/CHANGELOG.md)

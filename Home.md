@@ -31,6 +31,8 @@ Built with **Tauri + React + TypeScript**, it runs natively on **Windows, macOS,
 | Test many strings at once / export data | **[Transition Table & Data Tools](Transition-Table-and-Data-Tools)** |
 | Hand‑write or generate a machine file | **[File Format](File-Format)** |
 | Hack on the codebase | **[Architecture](Architecture)** |
+| Understand project rationale | **[Decision Log](Decision-Log)** |
+| Help improve the project | **[Contributing Guide](Contributing-Guide)** |
 
 ---
 
@@ -48,6 +50,8 @@ Built with **Tauri + React + TypeScript**, it runs natively on **Windows, macOS,
 - **[File Format](File-Format)** — the `.autolab.json` schema.
 - **[Keyboard Shortcuts](Keyboard-Shortcuts)** — every shortcut at a glance.
 - **[Architecture](Architecture)** — tech stack, engine design, how to add a machine type.
+- **[Decision Log](Decision-Log)** — rationale behind architecture and process decisions.
+- **[Contributing Guide](Contributing-Guide)** — development setup, standards, and review process.
 - **[FAQ & Troubleshooting](FAQ-and-Troubleshooting)** — common questions and fixes.
 - **[Roadmap](Roadmap)** — shipped milestones and what's planned.
 
