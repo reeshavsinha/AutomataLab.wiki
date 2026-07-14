@@ -1,51 +1,58 @@
-# Turing Machines & LBA
+# Turing Machines (TM) & LBA
 
-Turing machines (TM) and linear‑bounded automata (LBA) sit at the top of what AutomataLab models. They read and **write** a tape and move a head, recognising the **recursively enumerable** (TM) and **context‑sensitive** (LBA) languages.
+AutomataLab provides a fully interactive Turing Machine simulator that supports both standard single-tape/multi-tape Turing Machines (TM) and Linear Bounded Automata (LBA).
 
-## Transitions: `read → write, direction`
+---
 
-A TM/LBA move matches the **single tape symbol under the head**, overwrites it, then moves the head:
+## 1. Turing Machine Operations
 
-| Field | Meaning |
-|---|---|
-| **read** | The tape symbol under the head this move matches (empty/blank matches a blank cell). |
-| **write** | The symbol written under the head before moving (empty/blank writes a blank). |
-| **direction** | Head move after writing: **L** (left), **R** (right), or **S** (stay). |
+### Defining TM Transitions
+When you connect two states, the Transition Editor asks for three operations:
+1. **Read:** The symbol to read from the tape under the head.
+2. **Write:** The symbol to write over the current cell.
+3. **Move:** The direction to move the head. Select `L` (Left), `R` (Right), or `S` (Stay/Stationary).
 
-Edit these in the transition editor's `read → write, dir` row with an L/R/S selector.
+On the canvas, this transition will render as `0 → 1, R`.
 
-## The tape
+### Multi-Tape Turing Machines
+AutomataLab supports multi-tape TMs! 
+1. In the toolbar, change **Tape Count** to a number greater than 1 (e.g., `3`).
+2. The transition editor will now expand to require an array of reads, writes, and directions for every tape simultaneously.
+3. The transition will render compactly on the canvas as: `a → b, R | _ → c, L | ...`
 
-- The input is loaded into cells `0 … n‑1`; every other cell holds the **blank symbol** (default `_`, configurable in the toolbar). The head starts on cell `0`.
-- A **TM** tape is **two‑way infinite** — the head may move arbitrarily far left or right.
-- The **Tape panel** shows a live head (▲), the current state, the **instantaneous description** (`α q β`), boundary markers for LBAs, and a faded arrow marking the head's **last move**. It even **previews your input live** while idle, mirroring the input box as you type.
-- For performance, the panel renders a **bounded moving window** around the head, so a head that travels far never materialises a giant cell array. See **[Simulation](Simulation)**.
+---
 
-## Acceptance, rejection, and the loop guard
+## 2. Linear Bounded Automaton (LBA)
 
-- **Accept** by **halting in an accept state** — the input need not be consumed and the head can be anywhere.
-- **Reject** when the machine enters an explicit **reject state**, or when **no transition applies** from a non‑accept state. Mark a reject state via right‑click; it renders with a red double‑ring and is mutually exclusive with accept.
-- **`stuck`** — if a run exceeds the configurable **step limit** (default `10000`), it halts as `stuck` and a toast points you at the adjustable limit. This is the infinite‑loop guard.
+An LBA is a restricted Turing Machine where the tape head is physically bounded to the length of the initial input string. 
 
-## Multi‑tape Turing machines
+### The End-Markers
+In standard theory, an LBA uses left and right end-markers to prevent the head from moving infinitely. In AutomataLab, these are visually represented as `⊢` (Left Bound) and `⊣` (Right Bound).
 
-Set the toolbar **TAPES** count to `N > 1` to give a TM several tapes in parallel:
+If the LBA head attempts to move left of `⊢` or right of `⊣`, the simulation immediately **halts and rejects** the string.
 
-- Each transition carries **arrays of length `N`**: `reads`, `writes`, `directions` (one entry per tape), edited as `a → b, R | _ → c, L`.
-- A move fires only when **every** tape's read matches; it then writes and moves each head simultaneously.
-- The **input seeds tape 1 only**; all other tapes start blank. The Tape panel shows **one row per tape**.
-- Determinism is checked on the full **read‑tuple** `(reads[0], …, reads[N‑1])` per state. Multi‑tape is a plain‑**TM** feature — an LBA stays single‑tape.
+---
 
-## LBA — Linear‑Bounded Automaton
+## 3. The Tape Visualizer
 
-An LBA is a TM whose head is **confined to the input region** `[0, n]` (the input cells plus the trailing end‑of‑input blank), bracketed by **`⊢` / `⊣`** markers on the tape:
+When you run a TM or LBA, the bottom panel expands to show the **Infinite Tape View** (or the bounded array for an LBA).
+- The tape cells animate smoothly as the read/write head moves.
+- Multi-tape machines will stack $N$ separate tapes vertically, each with its own independent animated read/write head.
 
-- A move that would step the head **past either end halts and rejects**.
-- Empty input still gets one usable cell, so the head can read the blank and decide.
-- This bounded space is exactly what makes the LBA recognise the **context‑sensitive** languages (e.g. `aⁿbⁿcⁿ`).
+### Blank Symbols
+By default, the blank symbol is `_`. You can customize the global blank symbol (e.g., to `B`, `␣`, or `blank`) in the machine toolbar settings. When defining transitions, if you want to explicitly check for a blank cell, type the exact character you set in the toolbar.
 
-## Declared tape alphabet (Γ)
+---
 
-Optionally declare the tape alphabet **Γ** in the toolbar (**TAPE (Γ)**); it should include the blank and satisfy Σ ⊆ Γ. Like the PDA stack alphabet it is **declarative**, driving non‑blocking validation **warnings** (e.g. a written symbol outside Γ, or the blank appearing in Σ). See **[Validation & Alphabets](Validation-and-Alphabets)**.
+## 4. Acceptance & Rejection
 
-For the JSON schema and worked `0ⁿ1ⁿ` (TM), `aⁿbⁿcⁿ` (LBA), and 2‑tape `aⁿbⁿ` examples, see **[File Format](File-Format)**.
+Unlike Finite Automata which must consume the entire input to accept, a Turing Machine can halt at any time.
+
+- **Acceptance:** A TM accepts instantly the moment it enters *any* Accept State, regardless of where the tape head is or what is left on the tape.
+- **Rejection (Crash):** A TM rejects if it reads a symbol for which no outgoing transition is defined (it crashes).
+- **Explicit Reject States:** AutomataLab introduces an explicit `Reject` toggle in the state context menu. A reject state has a distinct red double-ring. If the TM enters this state, it halts and rejects instantly.
+- **Infinite Loop Guard:** Since TMs are Turing-complete, they can run forever. AutomataLab guards against freezing your browser by enforcing a `stepLimit` (default 10,000 steps). If the TM hits this limit, the execution stops with a warning. You can increase this limit in the toolbar.
+
+## See Also
+- [Machine Workspace Guide](Machine-Workspace-Guide)
+- [Transition Table & Data Tools](Transition-Table-and-Data-Tools)

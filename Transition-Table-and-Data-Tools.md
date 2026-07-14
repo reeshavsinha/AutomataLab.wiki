@@ -1,38 +1,56 @@
 # Transition Table & Data Tools
 
-Beyond the visual canvas, AutomataLab gives you a tabular editor and a set of "data‑out" tools aimed at coursework, papers, and grading.
+While the visual canvas is excellent for understanding the flow of a machine, formal automata are defined mathematically as tuples. AutomataLab provides several tools to interact with your machine data directly.
 
-## The transition (δ) table
+---
 
-The **δ** side‑panel tab shows **every transition grouped by source state** and lets you edit the machine as a table — a fast alternative to the canvas:
+## 1. The Transition Table ($\delta$)
 
-- **Add, delete, retarget, and relabel** transitions inline (finite automata, PDAs, and single‑tape TMs).
-- **Click‑to‑locate** — jump from any row to the matching state or edge on the canvas.
-- The table reflects the active machine type's notation (`symbols` for FA, `read, pop → push` for PDA, `read → write, dir` for TM).
+Click the **Table** icon in the right-hand Side Panel to open the Transition Table view. 
 
-It's the quickest way to audit a machine for missing or duplicate moves, and it pairs naturally with the **[Validation](Validation-and-Alphabets)** checks.
+This view represents the transition function $\delta$ of your current machine as a matrix.
+- **Rows** represent the source states ($q$).
+- **Columns** represent the input symbols ($\Sigma$), stack pops ($\Gamma$), or tape operations.
+- **Cells** contain the target state(s) and any required write/push operations.
 
-## Data export
+### Real-Time Sync
+The Transition Table is fully editable and synchronized with the canvas in real-time. 
+- Editing a cell in the table immediately updates or creates the corresponding transition edge on the graph.
+- Dragging a new edge on the canvas immediately populates the corresponding cell in the table.
 
-Open **Export…** from the toolbar's **⋯** overflow menu. You can export:
+This table makes it incredibly fast to audit a machine for missing transitions (like a Trap state missing a self-loop) or to bulk-edit complex data.
 
-| Artifact | Formats | Use |
-|---|---|---|
-| **Transition table** | **CSV**, **LaTeX** | Drop the δ‑table straight into a spreadsheet or a paper/assignment. |
-| **Execution trace** | **CSV**, **JSON** | The step‑by‑step run of the current input. |
-| **Computation tree** | **JSON** | The full explored tree/trellis of a nondeterministic run. |
-| **Machine definition** | **JSON** | The `.autolab.json` machine itself (see **[File Format](File-Format)**). |
+---
 
-The LaTeX transition table is ready to paste into a `tabular` environment; the CSV variants open cleanly in any spreadsheet tool.
+## 2. Exporting Data
 
-## Batch / test‑suite runner
+You can export your machine into various formats via the **Export...** option in the overflow `...` menu in the toolbar.
 
-Click **Batch…** (near the input bar) to run **many inputs at once** instead of typing them one by one:
+### LaTeX Export (TikZ)
+Writing LaTeX for formal state machines is tedious. AutomataLab can automatically export your entire visual canvas layout into a complete `TikZ-automata` LaTeX document.
+- It perfectly maps the $X, Y$ coordinates, state radii, and curved edges.
+- It maps `Start` and `Accept` markings automatically.
+- Simply copy the generated code, paste it into Overleaf or your local TeX editor, and compile!
 
-- Enter one input per line. Optionally prefix a line with **`accept:`** or **`reject:`** to declare the expected verdict.
-- The runner executes each input headlessly and shows a **pass/fail table** (actual verdict vs. expectation, with mismatches highlighted).
-- **Export the results as CSV** for a grading record or a regression checklist.
+### CSV Export
+If you are generating documentation or need to process the transition function in Python, you can export the $\delta$ table as a standard `CSV` file.
 
-This is ideal for verifying a machine against a language spec: paste a list of strings that should be accepted and a list that should be rejected, and confirm every row passes.
+### JSON Export
+This exports the `.autolab.json` format directly.
 
-> The batch runner and exporters use the **same engine** as the interactive simulator (via a headless run‑to‑completion path), so results always match what you'd see by stepping through manually.
+---
+
+## 3. The Batch Runner
+
+Want to test 50 different strings against your machine at once to grade an assignment or verify correctness? 
+
+Use the **Batch Runner** (located in the tools dropdown).
+1. Paste a list of strings, one per line.
+2. The headless engine will run the strings against your machine in parallel.
+3. The results window will show a clean list of `Accepted` or `Rejected` for every string, alongside the exact number of execution steps taken to reach the halt condition.
+
+---
+
+## See Also
+- [Machine Workspace Guide](Machine-Workspace-Guide)
+- [File Format Specification](File-Format)

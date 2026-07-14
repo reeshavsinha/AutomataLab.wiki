@@ -1,62 +1,37 @@
-# AutomataLab Wiki
+# Welcome to the AutomataLab Wiki!
 
-**AutomataLab** is a modern, fast, cross-platform desktop application for **designing, simulating, and testing automata across the Chomsky hierarchy** — from finite automata all the way up to Turing machines. It pairs an interactive, node‑based visual canvas with a rigorous, theory‑faithful simulation engine.
+**AutomataLab** is a comprehensive visual learning and simulation environment for formal languages, automata theory, and compiler design. It allows students and developers to design, execute, and inspect computational models with step-by-step visual feedback.
 
-Built with **Tauri + React + TypeScript**, it runs natively on **Windows, macOS, and Linux**, and also ships as a **[web build](https://automata-lab-sim.vercel.app)** on Vercel.
-
-> **Current version: v4.1.0** — see the [Roadmap](Roadmap) for what's next and the [full changelog](https://github.com/reeshavsinha/AutomataLab/blob/main/CHANGELOG.md).
+Whether you're trying to figure out why your Turing Machine is rejecting a string, or you need to visualize the Shift/Reduce conflicts in an LR Parser, AutomataLab provides the interactive tools to help.
 
 ---
 
-## What can it do?
+## 📖 User Documentation
 
-- **Seven machine types** covering the whole Chomsky hierarchy: **DFA, NFA, ε‑NFA, DPDA, NPDA, TM, LBA** — including **multi‑tape** Turing machines.
-- **Interactive canvas** — drag‑and‑drop states, draw transitions from a hover *connection dot*, and tidy diagrams with one‑click **ELK auto‑layout**.
-- **Live simulation** — step forward/back or play continuously at adjustable speed, watching the active states, **stack** (PDA), or **tape** (TM/LBA) update in real time.
-- **Computation tree / trellis** — visualise every branch of a nondeterministic run, colour‑coded by status.
-- **Transition (δ) table editor**, **data export** (CSV / LaTeX / JSON), and a **batch test runner** with `accept:` / `reject:` expectations.
-- **Real‑time validation** with declared input (Σ) and stack/tape (Γ) alphabets, plus a one‑click **Complete DFA** fix.
-- **Desktop niceties** — multi‑tab editing, native save/load of `.autolab.json` files, light/dark themes, and over‑the‑air auto‑updates.
+Explore our comprehensive guides to master the three main workspaces of AutomataLab:
 
----
-
-## Start here
-
-| If you want to… | Read |
-|---|---|
-| Install the app or build from source | **[Getting Started](Getting-Started)** |
-| Learn the editor, panels, and workflow | **[User Guide](User-Guide)** |
-| Understand the machine models | **[Machine Types](Machine-Types)** |
-| Run and debug a simulation | **[Simulation](Simulation)** |
-| Test many strings at once / export data | **[Transition Table & Data Tools](Transition-Table-and-Data-Tools)** |
-| Hand‑write or generate a machine file | **[File Format](File-Format)** |
-| Hack on the codebase | **[Architecture](Architecture)** |
-| Understand project rationale | **[Decision Log](Decision-Log)** |
-| Help improve the project | **[Contributing Guide](Contributing-Guide)** |
+- **[Getting Started](Getting-Started)**
+  Learn how to install the desktop app, access the web simulator, and run your very first machine.
+- **[Machine Workspace Guide](Machine-Workspace-Guide)**
+  Dive deep into visual graph editing, multi-character tokens, computation trees, and step-by-step execution for Finite Automata, Pushdown Automata, and Turing Machines.
+- **[Grammar Lab Guide](Grammar-Lab-Guide)**
+  Learn how to define Context-Free Grammars, calculate FIRST/FOLLOW sets, check for nullability/ambiguity, and perform mathematical normal form conversions.
+- **[Parser Studio Guide](Parser-Studio-Guide)**
+  Discover how AutomataLab automatically generates Top-Down and Bottom-Up parsers (LL, LR, SLR, CLR, LALR, Earley, CYK), builds Parse Tables, and highlights grammar conflicts.
 
 ---
 
-## Full page index
+## 🛠️ Developer Documentation
 
-- **[Getting Started](Getting-Started)** — download, install, build from source, your first machine.
-- **[User Guide](User-Guide)** — canvas, tools, editing, panels, files, tabs, shortcuts.
-- **[Machine Types](Machine-Types)** — the Chomsky hierarchy and how each model behaves.
-  - **[Finite Automata](Finite-Automata)** — DFA, NFA, ε‑NFA.
-  - **[Pushdown Automata](Pushdown-Automata)** — DPDA, NPDA, the stack.
-  - **[Turing Machines & LBA](Turing-Machines-and-LBA)** — tape, multi‑tape, reject states, bounded heads.
-- **[Simulation](Simulation)** — controls, tape/stack panels, computation tree vs. trellis, loop guard.
-- **[Validation & Alphabets](Validation-and-Alphabets)** — warnings vs. errors, Σ and Γ, Complete DFA.
-- **[Transition Table & Data Tools](Transition-Table-and-Data-Tools)** — δ‑table, export, batch runner.
-- **[File Format](File-Format)** — the `.autolab.json` schema.
-- **[Keyboard Shortcuts](Keyboard-Shortcuts)** — every shortcut at a glance.
-- **[Architecture](Architecture)** — tech stack, engine design, how to add a machine type.
-- **[Decision Log](Decision-Log)** — rationale behind architecture and process decisions.
-- **[Contributing Guide](Contributing-Guide)** — development setup, standards, and review process.
-- **[FAQ & Troubleshooting](FAQ-and-Troubleshooting)** — common questions and fixes.
-- **[Roadmap](Roadmap)** — shipped milestones and what's planned.
+Interested in extending AutomataLab or understanding its pure-TypeScript engine?
+
+- **[Architecture Reference](Architecture)**
+  Understand the decoupled React + Zustand + Engine architecture that enables our unified web and desktop applications.
+- **[File Format Specification](File-Format)**
+  A strict specification of the `.autolab.json` serialization structure, covering backwards compatibility and mathematical guarantees.
+- **[Contributing Guide](Contributing-Guide)**
+  Our standards for pull requests, automated testing (Vitest), and local development commands.
 
 ---
 
-## License
-
-AutomataLab is released under the [MIT License](https://github.com/reeshavsinha/AutomataLab/blob/main/LICENSE).
+*Found a bug? Have a feature request? Check out our [GitHub Issues](https://github.com/reeshavsinha/AutomataLab/issues) page.*

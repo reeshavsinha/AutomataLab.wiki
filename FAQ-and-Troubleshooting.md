@@ -1,49 +1,35 @@
 # FAQ & Troubleshooting
 
-## General
-
-**Is it free / open source?**
+### General
+**Is AutomataLab open source?**  
 Yes — AutomataLab is released under the [MIT License](https://github.com/reeshavsinha/AutomataLab/blob/main/LICENSE).
 
-**Do I have to install it?**
-No. There's a [web build](https://automata-lab-sim.vercel.app) with the same engine. The desktop app adds native file dialogs and auto‑updates.
+**Do I have to install the desktop app?**  
+No. There's a fully functional [web build](/simulator) that uses the exact same simulation engine. The desktop app simply adds native file dialogs and auto‑updates.
 
-**Where are my files stored?**
-Wherever you save them — machines are plain `.autolab.json` files (see **[File Format](File-Format)**). Nothing is uploaded anywhere.
+**Where are my machines and grammars saved?**  
+Locally on your filesystem. Machines are plain `.autolab.json` files. Nothing is uploaded to any cloud server.
 
-## Editing
+### Machine Workspace
+**My DFA crashes immediately on a specific string?**  
+That's the correct behaviour for a **partial** DFA. A DFA rejects when it has nowhere to go. AutomataLab will flag the missing transition as a *warning* in the Validation panel and offers a one‑click **Complete DFA** fix to add a trap state.
 
-**The canvas seems frozen — I can't add or delete states.**
-This was a bug fixed in an older release. Editing is intentionally locked **only while a simulation is actively running**. If a run has *finished* (Accepted / Rejected / Stuck), the diagram is fully editable again; your first edit clears the result and returns to **Idle**. If you're on an older build, press **R** (Reset) first, or update to the latest version (v4.1.0+).
+**My LBA is running off the tape and crashing?**  
+An LBA's head is bounded to the input region `[0, n]`. A move past either the left or right bound **halts and rejects** the string. 
 
-**Delete doesn't remove a state.**
-Make sure the element is selected (click it first) and that a run isn't in progress. You can also right‑click → Delete.
+**Why does my NFA tree look like a Trellis instead of a Tree?**  
+Because NFAs compute over a *set* of states, any non-deterministic branches that reach the exact same state at the exact same step are merged in the visualizer to prevent exponential UI clutter. Pushdown Automata (NPDA) do *not* merge because their distinct stack contents make identical states fundamentally different paths.
 
-**My transition won't connect.**
-Hover the source state until the **connection dot** appears, then drag to the target — or use the **Add transition** tool in the left rail.
+**How do I type $\epsilon$ on the canvas?**  
+Just leave the transition input empty, or type `eps`, `epsilon`, or `lambda`. It auto-formats instantly.
 
-## Simulation
+### Grammar Lab & Parser Studio
+**The CYK Parser says my grammar is invalid?**  
+The CYK dynamic programming algorithm specifically requires that your grammar is in **Chomsky Normal Form (CNF)** (i.e., rules must be `A -> BC` or `A -> a`). Go back to the Grammar Lab, click Tools, and run the automated **CNF Conversion**.
 
-**My DFA "rejects" instead of erroring on a missing move.**
-That's correct behaviour: a partial DFA rejects when it has nowhere to go. AutomataLab flags the missing transition as a *warning* and offers a one‑click **Complete DFA** fix. See **[Validation & Alphabets](Validation-and-Alphabets)**.
+**Why does the Parse Table have red cells?**  
+Red cells indicate a conflict (either Shift/Reduce or Reduce/Reduce). This means the parser algorithm you selected (e.g., SLR(1)) is not powerful enough to deterministically parse your grammar. Try factoring your grammar to remove ambiguity or left-recursion, or select a stronger algorithm like **LALR(1)** or **CLR(1)**.
 
-**My run says `stuck`.**
-The TM/LBA **loop guard** halted it after the **step limit** (default `10000`). If the machine genuinely needs more steps, raise the limit in the toolbar; if it's looping, fix the transitions.
-
-**My LBA rejects unexpectedly.**
-An LBA's head is bounded to the input region `[0, n]`; a move past either end **halts and rejects**. Keep the head within the marked `⊢ … ⊣` region. See **[Turing Machines & LBA](Turing-Machines-and-LBA)**.
-
-**The NFA computation view "merges" branches — is that a bug?**
-No. For NFA/ε‑NFA the view is a **trellis**: paths reaching the same state at the same step are merged (with a `⇉ₙ` chip), because finite automata compute over a *set* of states. NPDA keeps a real branching tree. See **[Simulation](Simulation)**.
-
-## Updates & installation
-
-**Auto‑update isn't working.**
-Over‑the‑air updates work from **v1.0.2 onward**. Builds v1.0.0/v1.0.1 lack the updater capability and must be updated manually once.
-
-**The OS warns about an unidentified developer.**
-Allow the app via **System Settings → Privacy & Security** (macOS) or **More info → Run anyway** (Windows SmartScreen).
-
-## Still stuck?
-
-Open an issue on the [tracker](https://github.com/reeshavsinha/AutomataLab/issues) with your machine file and the steps to reproduce.
+### Bug Reports
+**I found a bug in the simulation!**  
+Formal models have countless edge cases. Please open an issue on the [GitHub Tracker](https://github.com/reeshavsinha/AutomataLab/issues) and attach your `.autolab.json` file or the raw grammar string so we can reproduce it.

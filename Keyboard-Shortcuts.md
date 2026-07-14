@@ -1,40 +1,41 @@
 # Keyboard Shortcuts
 
-A quick reference. The same list is available in‑app via the **`?`** help dialog.
+AutomataLab features extensive keyboard support to ensure rapid machine construction and grammar editing.
 
-## Simulation
+## Global Actions
+| Key | Action | Workspace |
+|---|---|---|
+| `Ctrl + N` / `Cmd + N` | New File | All |
+| `Ctrl + O` / `Cmd + O` | Open File | All |
+| `Ctrl + S` / `Cmd + S` | Save File | All |
+| `Ctrl + Shift + S` / `Cmd + Shift + S` | Save As... | All |
+| `Ctrl + T` / `Cmd + T` | Open New Tab | All |
+| `Ctrl + W` / `Cmd + W` | Close Tab | All |
+| `?` | Open Help / Cheat Sheet | All |
 
-| Shortcut | Action |
-|---|---|
-| **Space** or **P** | Play / Pause |
-| **→** or **S** | Step forward |
-| **←** | Step back |
-| **R** | Reset |
+## Canvas Editing (Machine Workspace)
+| Key | Action | Note |
+|---|---|---|
+| `N` | Drop New State | Drops exactly at the centre of the viewport. |
+| `Backspace` / `Delete` | Delete Selected | Deletes nodes, edges, or floating text. |
+| `Ctrl + C` / `Cmd + C` | Copy | |
+| `Ctrl + X` / `Cmd + X` | Cut | |
+| `Ctrl + V` / `Cmd + V` | Paste | Duplicates states and their exact transition structures. |
+| `Ctrl + Z` / `Cmd + Z` | Undo | |
+| `Ctrl + Y` / `Cmd + Shift + Z` | Redo | |
+| `Shift + Click` | Multi-Select | Select multiple states to move or delete them together. |
+| `Space` | Pan Canvas | Hold space and drag to pan without selecting nodes. |
 
-## Editing
+## Simulation Controls
+| Key | Action | Workspace |
+|---|---|---|
+| `Space` | Play / Pause | Machine Workspace, Parser Studio |
+| `S` or `Right Arrow` | Step Forward | Machine Workspace, Parser Studio |
+| `Left Arrow` | Step Backward | Machine Workspace, Parser Studio |
+| `R` | Reset Simulation | Machine Workspace, Parser Studio |
 
-| Shortcut | Action |
-|---|---|
-| **N** | Add a state at the viewport centre |
-| **Double‑click** (state) | Rename / edit label |
-| **Double‑click** (edge) | Edit transition |
-| **Ctrl+Z** / **Ctrl+Y** | Undo / Redo |
-| **Ctrl+Click** | Select multiple elements |
-| **Ctrl+C / X / V** | Copy / Cut / Paste |
-| **Delete** | Remove selected elements |
-| **Esc** | Cancel inline label editing |
-
-## Files & tabs
-
-| Shortcut | Action |
-|---|---|
-| **Ctrl+N** | New machine |
-| **Ctrl+O** | Open… |
-| **Ctrl+S** | Save |
-| **Ctrl+Shift+S** | Save As… |
-| **Ctrl+T** | New tab |
-| **Ctrl+W** | Close tab |
-
-> On macOS, use **⌘** in place of **Ctrl**.
-
-**Note:** editing is locked only while a simulation is *actively running*. After a run reaches a verdict (Accepted / Rejected / Stuck) the diagram is editable again, and your first edit clears the result and returns to **Idle**.
+## Editor Controls (Grammar Lab)
+| Key | Action | Note |
+|---|---|---|
+| `Enter` | New Production Rule | |
+| `Tab` | Indent / Auto-format | Formats `eps` to `ε`. |

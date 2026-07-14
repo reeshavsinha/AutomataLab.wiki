@@ -1,80 +1,142 @@
-# File Format (`.autolab.json`)
+# File Format Specification
 
-AutomataLab saves each machine as a single, self‑contained **JSON** object with the extension **`.autolab.json`** (it's just JSON — no wrapper or version header). The format is stable and **backward compatible**: new fields are additive and optional, so old files keep loading.
+AutomataLab saves and loads machines using a single, self-contained JSON object with the extension **`.autolab.json`**. The format is intentionally designed to be human-readable, easily parsed by external scripts, and strictly **backward compatible**. New fields are always additive and optional.
 
-> This page is a practical summary. The **canonical, exhaustive specification** — every field, the full execution semantics, and complete examples for all seven types — lives in **[`fsm_format.md`](https://github.com/reeshavsinha/AutomataLab/blob/main/fsm_format.md)** in the repo. That file is also designed to be pasted into an LLM to generate or simulate machines.
+---
 
-## Top‑level object
+## 1. Top-Level Object
+
+Every `.autolab.json` file contains a single JSON object.
 
 ```jsonc
 {
-  "type": "DFA",              // "DFA"|"NFA"|"ENFA"|"DPDA"|"NPDA"|"TM"|"LBA"
-  "name": "My machine",       // optional, display only
-  "language": "…",            // optional, free‑text description
-  "alphabet": ["a", "b"],     // optional, input alphabet Σ
-  "stackAlphabet": ["A","Z"], // optional, DPDA/NPDA — stack alphabet Γ (validation only)
-  "tapeAlphabet": ["0","1","_"], // optional, TM/LBA — tape alphabet Γ (validation only)
-  "states": [ … ],            // required
-  "transitions": [ … ],       // required
-  "blankSymbol": "_",         // optional, TM/LBA only — default "_"
-  "stepLimit": 10000,         // optional, TM/LBA only — loop guard, default 10000
-  "tapeCount": 1              // optional, TM only — number of tapes, default 1
+  "type": "DFA",              // Enum: "DFA"|"NFA"|"ENFA"|"DPDA"|"NPDA"|"TM"|"LBA"
+  "name": "My Machine",       // Optional: Display name
+  "language": "...",          // Optional: A free-text description of the machine
+  
+  // Formal Definition Sets (Optional, but used for strict validation)
+  "alphabet": ["a", "b"],     // Input alphabet Σ
+  "stackAlphabet": ["X", "Y"],// Stack alphabet Γ (DPDA/NPDA only)
+  "tapeAlphabet": ["0", "1"], // Tape alphabet Γ (TM/LBA only)
+  
+  // Graph Data
+  "states": [ ... ],          // Required: Array of State objects
+  "transitions": [ ... ],     // Required: Array of Transition objects
+  
+  // Turing Machine Specifics
+  "blankSymbol": "_",         // Default "_"
+  "stepLimit": 10000,         // Loop guard for execution (default 10000)
+  "tapeCount": 1              // Number of tapes (default 1)
 }
 ```
 
-## State
+---
+
+## 2. State Objects
+
+States represent the nodes in the React Flow graph. They contain both formal logical data and visual layout data.
 
 ```jsonc
-{ "id": "q0", "label": "q0", "isStart": true, "isAccept": false, "x": 80, "y": 160 }
+{ 
+  "id": "q0",               // Unique string. Transitions reference this.
+  "label": "Start State",   // Visual label (can be different from ID)
+  "isStart": true,          // Exactly ONE state in the array must be true
+  "isAccept": false,        // True if this is an accepting/final state
+  
+  // UI Data
+  "x": 80,                  // Canvas X coordinate
+  "y": 160,                 // Canvas Y coordinate
+  
+  // Advanced
+  "isReject": false,        // TM/LBA only: immediate halt-and-reject
+  "isText": false           // True if this is just a floating text note
+}
 ```
 
-- `id` unique; transitions reference states by `id`.
-- Exactly one state has `isStart: true`; `isAccept` is `true` for accepting states.
-- `x`/`y` are canvas pixels (run **Auto Layout** after importing hand‑written files).
-- `isReject` (TM/LBA only) marks a halt‑and‑reject state; `isText` marks a non‑machine annotation.
+---
 
-## Transitions — three flavours
+## 3. Transition Objects
 
-**Finite automata** use `symbols`; **PDAs** use `read`/`pop`/`push`; **TM/LBA** use `read`/`write`/`direction`. PDA and TM transitions set `symbols: []`.
+Transitions are the edges connecting the states. Their structure depends entirely on the top-level `"type"` of the machine.
+
+### Finite Automata (DFA, NFA, $\epsilon$-NFA)
+FA transitions define an array of `symbols`.
 
 ```jsonc
-// FA: fires on 'a' (use ["ε"] for an ε‑edge, ENFA only)
-{ "from": "q0", "to": "q1", "symbols": ["a"] }
+{ 
+  "id": "t1", 
+  "from": "q0", 
+  "to": "q1", 
+  "symbols": ["a", "b"] // Fires on 'a' or 'b'
+}
+```
+*Note: For an $\epsilon$-transition (ENFA only), use `["ε"]`, `["eps"]`, or `[""]`.*
 
-// PDA: (read, pop → push) — "" means ε
-{ "from": "q0", "to": "q0", "symbols": [], "read": "a", "pop": "", "push": "A" }
+### Pushdown Automata (DPDA, NPDA)
+PDA transitions use `read`, `pop`, and `push` strings. They ignore the `symbols` array.
 
-// TM/LBA: (read → write, direction) — direction is "L"|"R"|"S"
-{ "from": "q0", "to": "q1", "symbols": [], "read": "0", "write": "X", "direction": "R" }
+```jsonc
+{ 
+  "id": "t2", 
+  "from": "q0", 
+  "to": "q1", 
+  "symbols": [], 
+  "read": "a",          // Input token to consume. "" means ε.
+  "pop": "X",           // Stack token to pop. "" means ε.
+  "push": "YZ"          // Tokens to push. 
+}
+```
+**Important Note on PDA Pushes:** 
+The `push` string is parsed dynamically based on the `"stackAlphabet"`. If your stack alphabet contains multi-character tokens (e.g., `["id", "+"]`), and you set `"push": "id+"`, AutomataLab intelligently parses it into the tokens `["id", "+"]` and pushes them. The first token in the string is placed at the **top** of the stack.
 
-// Multi‑tape TM (tapeCount > 1): arrays of length N
-{ "from": "q0", "to": "q0", "symbols": [], "reads": ["a","_"], "writes": ["a","a"], "directions": ["R","R"] }
+### Turing Machines (TM, LBA)
+TM transitions use `read`, `write`, and `direction`.
+
+```jsonc
+{ 
+  "id": "t3", 
+  "from": "q0", 
+  "to": "q1", 
+  "symbols": [], 
+  "read": "0", 
+  "write": "1", 
+  "direction": "R"      // "L" (Left), "R" (Right), or "S" (Stay)
+}
 ```
 
-## Example — DFA, strings over `{a,b}` ending in `a`
+#### Multi-Tape Turing Machines
+If `"tapeCount" > 1`, transitions use array-based variants:
+
+```jsonc
+{ 
+  "id": "t4", 
+  "from": "q0", 
+  "to": "q1", 
+  "symbols": [], 
+  "reads": ["a", "_"], 
+  "writes": ["a", "X"], 
+  "directions": ["R", "L"] 
+}
+```
+
+---
+
+## 4. Full Example: Minimal DFA
 
 ```json
 {
   "type": "DFA",
-  "name": "ends with a",
+  "name": "Ends with 'a'",
   "alphabet": ["a", "b"],
   "states": [
-    { "id": "q0", "label": "q0", "isStart": true,  "isAccept": false, "x": 80,  "y": 160 },
-    { "id": "q1", "label": "q1", "isStart": false, "isAccept": true,  "x": 280, "y": 160 }
+    { "id": "q0", "label": "q0", "isStart": true, "isAccept": false, "x": 0, "y": 0 },
+    { "id": "q1", "label": "q1", "isStart": false, "isAccept": true, "x": 200, "y": 0 }
   ],
   "transitions": [
-    { "id": "t0", "from": "q0", "to": "q1", "symbols": ["a"] },
-    { "id": "t1", "from": "q0", "to": "q0", "symbols": ["b"] },
-    { "id": "t2", "from": "q1", "to": "q1", "symbols": ["a"] },
-    { "id": "t3", "from": "q1", "to": "q0", "symbols": ["b"] }
+    { "id": "e1", "from": "q0", "to": "q1", "symbols": ["a"] },
+    { "id": "e2", "from": "q0", "to": "q0", "symbols": ["b"] },
+    { "id": "e3", "from": "q1", "to": "q1", "symbols": ["a"] },
+    { "id": "e4", "from": "q1", "to": "q0", "symbols": ["b"] }
   ]
 }
 ```
-
-## Conventions to remember
-
-- **ε / empty:** `""`, `ε`, `eps`, `λ`, `lambda` all mean empty. Canonical: `ε` for FA `symbols`, `""` for PDA fields.
-- **Stack:** ordered bottom → top; **top = last array element**; `push` puts its **first character on top**.
-- **Tape:** input in cells `0…n‑1`, everything else is the blank; TM tape is two‑way infinite; an **LBA** head is bounded to `[0, n]`.
-
-For the complete rules, acceptance semantics per type, and full TM/LBA/multi‑tape examples, read **[`fsm_format.md`](https://github.com/reeshavsinha/AutomataLab/blob/main/fsm_format.md)**.

@@ -1,74 +1,82 @@
-# Architecture
+# Architecture Reference
 
-This page is for contributors. It explains the tech stack, how the code is organised, and the core design idea that keeps AutomataLab fast and testable.
+This page is for contributors. It explains the tech stack, how the code is organized, and the core design principles that keep AutomataLab fast, pure, and highly testable.
 
-## Tech stack
+---
+
+## Tech Stack
 
 | Layer | Technology |
 |---|---|
-| Desktop shell | **[Tauri v2](https://v2.tauri.app/)** (Rust) — native windows, file dialogs, auto‑updater |
+| Desktop Shell | **[Tauri v2](https://v2.tauri.app/)** (Rust) — native windows, file dialogs, auto‑updater |
 | UI | **React 19** + **TypeScript** |
-| Build / dev | **Vite 6** |
-| State | **Zustand** stores |
-| Graph canvas | **React Flow** (`@xyflow/react`) |
-| Auto‑layout | **ELK** (`elkjs`) |
+| Build / Dev | **Vite 6** |
+| State Management | **Zustand** stores |
+| Graph Canvas | **React Flow** (`@xyflow/react`) |
+| Auto‑layout | **ELK** (`elkjs`) for automatic graph arrangement |
 | Animation | **Framer Motion** |
-| Styling | **Tailwind CSS v4** |
-| Tests | **Vitest** |
+| Styling | **Tailwind CSS v4** + Custom CSS tokens |
+| Testing | **Vitest** |
 
-## Core design: a pure, decoupled engine
+---
 
-The single most important principle is that the **simulation engine is pure TypeScript with no dependency on React, the DOM, or Tauri.** This buys three things:
+## Core Design: A Pure, Decoupled Engine
 
-1. **Testability** — engines are unit‑tested directly (the suite has 200+ tests).
-2. **A web build** — because nothing in the engine needs Tauri, the same code ships as a [Vercel web app](https://automata-lab-sim.vercel.app). Tauri plugins are **dynamically imported** so the web bundle never pulls in native‑only code.
-3. **Reuse** — the interactive simulator, the **batch runner**, and the **exporters** all run the *same* engine via a headless run‑to‑completion path, so results never diverge.
+The single most important principle of AutomataLab is that the **simulation engines are pure TypeScript with no dependency on React, the DOM, or Tauri.** 
 
-## Directory map
+This architectural decision yields three massive benefits:
+1. **Testability:** Engines are unit‑tested directly. The suite contains hundreds of automated tests for state machines, grammar derivations, and parsers.
+2. **A Universal Web Build:** Because nothing in the engine needs Tauri, the exact same code ships as the web app simulator. Tauri plugins (like the native File System or Updater) are **dynamically imported**, ensuring the web bundle never breaks by pulling in native‑only code.
+3. **Execution Portability:** The interactive UI, the batch runner, and headless exporters all run the *same* engine via a `runToCompletion` path. Execution results will never diverge based on where they run.
 
-```
+---
+
+## Directory Map
+
+```text
 src/
   engines/
-    core/            # shared types, computation‑tree builder, helpers, engineFactory
-    dfa/ nfa/ enfa/  # finite‑automaton engines (+ *.test.ts)
-    dpda/ npda/      # pushdown engines
-    tm/ lba/         # Turing‑machine & linear‑bounded engines
-  store/             # Zustand: machineStore, simulationStore, uiStore
-  hooks/             # useSimulation — bridges stores ↔ engine
+    core/            # shared types, computation‑tree builder, engineFactory
+    automata/        # DFA, NFA, eNFA, DPDA, NPDA, TM, LBA logic
+    grammar/         # CFG parsing, FIRST/FOLLOW, Chomsky/Greibach conversions
+    parser/          # LL(1), LR(0), SLR(1), CLR(1), LALR(1), CYK, Earley
+  store/             # Zustand: machineStore, grammarStore, parserStore, uiStore
+  hooks/             # Bridge hooks connecting React to pure engines
   components/
-    canvas/          # AutomataCanvas, StateNode, TransitionEdge, ContextMenu, TransitionEditor
-    panels/          # SidePanel, ValidationPanel, HistoryLog, ComputationTreePanel, TapePanel, DeltaTablePanel
-    controls/        # SimulationControls, InputBar, BatchRunnerModal
-    toolbar/         # Toolbar, FileControls
-    layout/          # HelpModal, ExportModal
-  utils/             # validator, fileManager, exporters, batch
-  index.css          # global styles / theme tokens
+    workspaces/      # MachineWorkspace, GrammarLab, ParserStudio top-level views
+    canvas/          # React Flow wrappers, Nodes, Edges, TransitionEditors
+    panels/          # Validation, HistoryLog, ComputationTree, ParseTables
+    controls/        # Simulation controls, Input Buffers
+  utils/             # formatters, exporters, fileManager
+  App.tsx            # Main application router/tabs
 src-tauri/           # Rust shell + tauri.conf.json
-.github/workflows/   # release.yml (tagged builds + release), deploy.yml (Pages)
+.github/workflows/   # CI/CD pipelines
 ```
 
-## How the pieces fit
+---
 
-- **`engines/core/types.ts`** defines the shared machine/automaton types and the configuration shape each engine steps through.
-- **`engines/core/engineFactory.ts`** creates the right engine for a machine type and provides a **`runToCompletion`** helper used by the batch runner and exporters.
-- Each engine (e.g. `engines/tm/TMEngine.ts`) implements stepping/branching for its model.
-- **`engines/core/computationTree.ts`** turns a run into the tree/trellis the UI renders (merging configurations for FA, branching for NPDA).
-- **Stores (Zustand):** `machineStore` holds the machine definition and edit history (undo/redo); `simulationStore` holds run state; `uiStore` holds panel/tab/focus UI state.
-- **`hooks/useSimulation.ts`** is the bridge: it watches a **structural signature** of the machine and auto‑resets the simulation to *Idle* whenever the structure changes, which is what keeps a finished run from "locking" the editor.
-- **`utils/`**: `validator` produces the Validation‑tab items; `fileManager` serialises/parses `.autolab.json` (Tauri dialogs on desktop, download/upload on web); `exporters` produce CSV/LaTeX/JSON; `batch` parses test cases and runs them headlessly.
+## How the Pieces Fit
 
-## Adding a new machine type (sketch)
+### The Engine Layer
+- **`engines/automata`**: Implements step-by-step execution for state machines. It generates a computation tree (handling non-deterministic branches).
+- **`engines/grammar`**: Parses raw text input into a formal CFG data structure, instantly computing properties like Nullability, FIRST, and FOLLOW.
+- **`engines/parser`**: Takes a generated CFG object and builds Parse Tables (Action/GOTO). It runs token streams against these tables to build Syntax Trees.
 
-1. Add the type to `engines/core/types.ts`.
-2. Implement an engine under `engines/<type>/` with its own `*.test.ts`.
-3. Register it in `engineFactory`.
-4. Teach the **validator**, **transition editor**, **δ‑table**, and **fileManager** about its transition shape.
-5. Wire any model‑specific panel (e.g. tape/stack) and toolbar settings.
-6. Add tests and run `npm test`.
+### State Management (Zustand)
+AutomataLab is split into modular stores:
+- **`machineStore`**: Holds the graph (nodes/edges) and automaton configuration.
+- **`grammarStore`**: Holds the raw grammar text and the parsed CFG object.
+- **`parserStore`**: Holds the selected algorithm, the active Parse Table, and step execution state.
+- **`uiStore`**: Manages which workspace is active, panel visibility, and themes.
 
-## Continuous integration
+### The React Bridge
+Hooks like `useSimulation` bridge the gap. They watch a **structural signature** of the current state. If you change a transition on the canvas, the structural signature changes, and the hook immediately resets the pure simulation engine back to *Idle*. This ensures an ongoing simulation never falls out of sync with an edited machine.
 
-- **Vercel deployment** — web deployments are handled via Vercel for the live simulator.
-- **`release.yml`** — on a pushed **`v*` tag**, builds signed installers for Windows/macOS/Linux via `tauri-action`, then publishes a **GitHub Release** whose notes are extracted from the top section of **`CHANGELOG.md`**. A follow‑up job mirrors the updater manifest to `updater.json` for the auto‑updater.
+---
 
-See **[CONTRIBUTING.md](https://github.com/reeshavsinha/AutomataLab/blob/main/CONTRIBUTING.md)** for contribution guidelines.
+## Continuous Integration
+
+AutomataLab features a fully automated CI/CD pipeline defined in `.github/workflows`:
+
+- **Web Deployment:** Merges to `main` trigger Vercel to rebuild and deploy the web simulator and landing page.
+- **Release Build (`release.yml`):** Pushing a `v*` tag triggers a matrix build. It compiles signed native installers for Windows, macOS, and Linux via `tauri-action`, then publishes a GitHub Release using the top section of `CHANGELOG.md` as release notes. It also updates the `updater.json` manifest so existing users receive an OTA update prompt.

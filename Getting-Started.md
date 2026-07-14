@@ -1,9 +1,12 @@
 # Getting Started
 
-This page gets you from zero to a running, simulating machine.
+Welcome to **AutomataLab**! This guide will take you from zero to a fully running, simulating formal language environment. AutomataLab is a unified platform featuring three interconnected workspaces: the **Machine Workspace**, the **Grammar Lab**, and the **Parser Studio**.
 
-## 1. Install the desktop app (recommended)
+---
 
+## 1. Installation & Setup
+
+### Install the Desktop App (Recommended)
 1. Go to the **[latest release](https://github.com/reeshavsinha/AutomataLab/releases/latest)**.
 2. Under **Assets**, download the installer for your platform:
    - **Windows** — `.msi` or `.exe` (NSIS) installer.
@@ -11,53 +14,63 @@ This page gets you from zero to a running, simulating machine.
    - **Linux** — `.AppImage` or `.deb`.
 3. Run the installer and launch **AutomataLab**.
 
-> **Auto‑updates** are supported from **v1.0.2 onward**. Newer versions download and install over the air, so you only need to install manually once. (Builds v1.0.0/v1.0.1 cannot self‑update and must be upgraded manually.)
+> **Note:** Auto‑updates are supported from **v1.0.2 onward**. Newer versions download and install over the air automatically.
 
-### macOS / Windows security prompts
-The app is signed for updates but may not be notarized/code‑signed for the OS gatekeeper. If your OS warns about an unidentified developer, allow it via **System Settings → Privacy & Security** (macOS) or **More info → Run anyway** (Windows SmartScreen).
+#### Security Prompts (macOS / Windows)
+The app is signed for updates but may not be notarized/code‑signed for the OS gatekeeper. If your OS warns about an unidentified developer:
+- **macOS:** Allow it via **System Settings → Privacy & Security**.
+- **Windows:** Click **More info → Run anyway** on the SmartScreen prompt.
 
-## 2. Try it in the browser
+### Try it in the Browser
+Prefer not to install anything? A web build runs at **[AutomataLab Web Simulator](/simulator)**. The simulation engine is identical to the desktop app; only native file-system integrations differ (in the browser, saving/loading uses standard browser download/upload mechanics).
 
-Prefer not to install anything? A web build runs at **<https://automata-lab-sim.vercel.app>**. The simulation engine is identical to the desktop app; only native features (OS file dialogs, auto‑update) differ — in the browser, saving/loading uses file download/upload instead.
-
-## 3. Build from source
-
-You need **Node.js (LTS)**, **npm**, and the **[Rust toolchain](https://www.rust-lang.org/tools/install)** plus the [Tauri v2 prerequisites](https://v2.tauri.app/start/prerequisites/) for your OS.
+### Build from Source
+If you are a developer looking to contribute, you will need **Node.js (LTS)**, **npm**, and the **[Rust toolchain](https://www.rust-lang.org/tools/install)**.
 
 ```bash
-# Clone
+# Clone the repository
 git clone https://github.com/reeshavsinha/AutomataLab.git
 cd AutomataLab
 
-# Install JS dependencies
+# Install JavaScript dependencies
 npm install
 
-# Run the desktop app in dev mode (hot reload)
+# Run the desktop app in dev mode (with hot reload)
 npm run tauri:dev
 
-# …or run just the web frontend
+# Or run just the web frontend
 npm run dev
 ```
 
-Useful scripts:
+---
 
-| Command | What it does |
-|---|---|
-| `npm run tauri:dev` | Desktop app with hot reload |
-| `npm run dev` | Web frontend only (Vite dev server) |
-| `npm run build` | Type‑check (`tsc`) + production web build to `dist/` |
-| `npm run tauri:build` | Build native installers for the current OS |
-| `npm test` | Run the unit test suite (Vitest) |
+## 2. Navigating AutomataLab
 
-See **[Architecture](Architecture)** for a tour of the codebase.
+AutomataLab is organized into three major workflows. You can seamlessly switch between them using the primary navigation tabs:
 
-## 4. Your first machine (a 60‑second DFA)
+1. **Machine Workspace:** Draw, edit, and simulate Finite Automata (DFA, NFA, ε-NFA), Pushdown Automata (DPDA, NPDA), and Turing Machines (TM, LBA).
+2. **Grammar Lab:** Define Context-Free Grammars (CFGs), compute FIRST/FOLLOW sets, check for nullability and ambiguity, and perform Chomsky/Greibach Normal Form conversions.
+3. **Parser Studio:** Automatically generate Top-Down and Bottom-Up parsers (LL(1), LR(0), SLR(1), CLR(1), LALR(1), CYK, Earley) from your grammars and visualize parsing steps on input strings.
 
-1. Pick a machine type in the toolbar — leave it on **DFA**.
-2. Press **`N`** (or the **Add state** tool in the left rail) to drop a state. Add a second one.
-3. Mark the first state as **start** and the second as **accept** via **right‑click → ...** on each node.
-4. Hover a state until the **connection dot** appears, then drag to another state to create a transition. In the editor that pops up, type the symbol(s) it reads (e.g. `a`).
-5. Type an input string in the **input bar** at the bottom.
-6. Press **Space** to play, or **`S`** / **→** to step. Watch the active state light up; the status badge shows **Accepted** / **Rejected** when the input is consumed.
+---
 
-Next, read the **[User Guide](User-Guide)** for the full editor, or jump to **[Machine Types](Machine-Types)** to learn the models.
+## 3. Your First Simulation (A 60‑Second DFA)
+
+Let's build a machine that accepts strings containing an even number of `a`'s.
+
+1. **Select the Machine Workspace:** Ensure you are in the default workspace.
+2. **Set Machine Type:** In the toolbar, ensure the dropdown is set to **DFA**.
+3. **Add States:** Press **`N`** (or select the **Add state** tool) and click on the canvas to drop two states: `q0` and `q1`.
+4. **Mark Start & Accept:** Right-click `q0` and select **Toggle Start**. Right-click `q1` and select **Toggle Accept**.
+5. **Draw Transitions:** Hover over `q0` until the connection dot appears, then drag to `q1`. In the editor that pops up, type `a`. Draw a transition back from `q1` to `q0` and type `a`. Draw a self-loop on `q0` for `b`, and a self-loop on `q1` for `b`.
+6. **Execute:** Type `aaba` in the **input bar** at the bottom.
+7. **Simulate:** Press **Space** to play the animation, or use the **`S`** / **→** keys to step through it manually. The active state will light up, and the status badge will tell you if the string is ultimately **Accepted** or **Rejected**.
+
+---
+
+## What's Next?
+
+Dive deeper into each specific workspace:
+- **[Machine Workspace Guide](Machine-Workspace-Guide)**: Learn about stacks, tapes, and computation trees.
+- **[Grammar Lab Guide](Grammar-Lab-Guide)**: Learn how to write CFGs and analyze them.
+- **[Parser Studio Guide](Parser-Studio-Guide)**: Discover how to generate Parse Tables and resolve Shift/Reduce conflicts.

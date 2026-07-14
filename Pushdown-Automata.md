@@ -1,40 +1,65 @@
-# Pushdown Automata (DPDA / NPDA)
+# Pushdown Automata (PDA)
 
-A pushdown automaton is a finite automaton plus a **stack**. The extra memory lets PDAs recognise **context‑free languages** such as balanced brackets or `aⁿbⁿ`.
+AutomataLab supports both Deterministic (**DPDA**) and Nondeterministic (**NPDA**) Pushdown Automata for parsing Context-Free Languages. Unlike finite automata, PDAs incorporate a LIFO **Stack** into their execution.
 
-## Transitions: `read, pop → push`
+---
 
-Each PDA move has three parts; any of them may be **ε** (empty):
+## 1. Defining PDA Transitions
 
-| Field | Meaning |
-|---|---|
-| **read** | Input symbol consumed. ε = consume nothing. |
-| **pop** | Symbol that must be on **top** of the stack for the move to apply; it is removed. ε = no pop / no precondition. |
-| **push** | String pushed onto the stack — its **first character ends up on top**. ε = push nothing. |
+When you connect two states in a PDA, the Transition Editor asks for three fields:
+1. **Read:** The input symbol to consume (e.g., `a`).
+2. **Pop:** The symbol to pop from the top of the stack (e.g., `Z`).
+3. **Push:** The symbol(s) to push onto the stack (e.g., `XZ`).
 
-A move is applicable only when its `read` matches the next input symbol (or is ε) **and** its `pop` matches the current stack top (or is ε).
+On the canvas, this transition will render mathematically as `a ; Z → XZ`.
 
-## The stack convention
+### Epsilon / Empty Operations
+Just like $\epsilon$-NFAs, you can perform empty operations on the PDA.
+- **Empty Read:** If you leave `Read` empty, the transition will fire without consuming any input (an $\epsilon$-transition).
+- **Empty Pop:** If you leave `Pop` empty, the transition does not require or remove anything from the stack.
+- **Empty Push:** If you leave `Push` empty, the transition does not push anything new (effectively just popping).
 
-- The stack is ordered **bottom → top**; the **top is the last element**.
-- `push: "AB"` onto `["Z"]` yields `["Z","B","A"]` — top = `A`.
-- The live **stack panel** animates pushes and pops during simulation and shows the instantaneous description.
+### Stack Top vs Bottom Conventions
+By convention in AutomataLab:
+- The **Top** of the stack is visually represented at the top of the UI Stack panel.
+- When you define a `Push` string of multiple characters (e.g., `XZ`), the **first character** in the string (`X`) ends up at the **top** of the stack. This aligns with standard push operations where the sequence is pushed in reverse order so the leftmost symbol is at the top.
 
-## Acceptance — by final state
+---
 
-AutomataLab PDAs accept **by final state**: the input is fully consumed *and* a current branch sits in an accept state. **The stack need not be empty.**
+## 2. Multi-Character Tokens
 
-To model the classic *empty‑stack* style, push a **bottom marker** (e.g. `Z`) as the first move and add an ε‑move to an accept state once only `Z` remains.
+A major feature of AutomataLab's PDA engine is intelligent tokenization of the Stack. You are not restricted to single-character characters like `A`, `B`, or `Z`.
 
-## DPDA vs. NPDA
+### The Stack Alphabet ($\Gamma$)
+In the toolbar, you can define the explicit Stack Alphabet ($\Gamma$). For example: `["id", "+", "*", "E"]`.
 
-- **DPDA** — at most one applicable move per configuration. The validator enforces this determinism. DPDAs recognise a strict subset of CFLs (e.g. deterministic CFLs).
-- **NPDA** — explores **all** applicable moves breadth‑first as a true branching **computation tree**, accepting if any branch accepts. NPDAs recognise *all* context‑free languages, including ones no DPDA can (e.g. even‑length palindromes, which require *guessing the midpoint*).
+If your Push string is `E+id`, the engine does **not** push `E`, `+`, `i`, and `d`. Instead, it intelligently tokenizes the string against your declared $\Gamma$ alphabet and pushes the tokens `E`, `+`, and `id`. 
 
-> NPDA runs are guarded against infinite ε‑loops with a step/branch limit; very wide or deep runs cap the **visualised** tree while the underlying run continues. See **[Simulation](Simulation)**.
+If the user has not defined $\Gamma$, the engine falls back to treating every individual char as a single token.
 
-## Declared stack alphabet (Γ)
+---
 
-Optionally declare the stack alphabet **Γ** in the toolbar (**STACK (Γ)**). It is **declarative** — it drives non‑blocking validation **warnings** (e.g. a `pop`/`push` symbol not in Γ) but the engine never enforces it. See **[Validation & Alphabets](Validation-and-Alphabets)**.
+## 3. Visual Execution & Debugging
 
-For the JSON schema and worked DPDA (`aⁿbⁿ`) and NPDA (palindrome) examples, see **[File Format](File-Format)**.
+### The Stack Visualizer
+When running a PDA, the right-hand Side Panel automatically switches to the **Stack View**. 
+As the machine consumes input, you can watch tokens physically push onto and pop off the graphical stack in real time. 
+
+### Exponential Branching (NPDA)
+Unlike NFAs, an NPDA computation path cannot be merged into a trellis because two identical states might have completely different stack contents! 
+
+Because NPDAs truly branch exponentially, AutomataLab uses an infinite-loop guard (`stepLimit`) to prevent browser freezes on deeply recursive empty transitions. The **Computation Tree Panel** is critical here: click on the Tree icon in the sidebar to view the full branching hierarchy and click any node to instantly jump to that parallel timeline, loading its specific stack state.
+
+---
+
+## 4. Determinism Rules (DPDA)
+
+AutomataLab strictly validates DPDA constraints before running:
+- You cannot have two transitions from the same state that read the same input and pop the same symbol.
+- If an $\epsilon$-read transition exists that pops `Z`, no other transition (even those reading input) can pop `Z` from that state. 
+
+Violations will be highlighted in the **Validation Warning** banner at the top of the canvas.
+
+## See Also
+- [Machine Workspace Guide](Machine-Workspace-Guide)
+- [Grammar Lab Guide](Grammar-Lab-Guide) (For converting CFGs to NPDAs)
