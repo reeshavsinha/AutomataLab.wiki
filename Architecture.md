@@ -15,7 +15,7 @@ For contributors and advanced users. AutomataLab **5.x** keeps **pure TypeScript
 | Graph | **@xyflow/react**, **ELK** (`elkjs`) |
 | Motion | **Framer Motion** |
 | Styling | **Tailwind CSS v4** + CSS variables (`src/index.css`) |
-| Tests | **Vitest** (`npm test` — 65+ files, 700+ tests at v5.0) |
+| Tests | **Vitest** (`npm test` — 65 test files, 724 tests at v5.1.0) |
 
 ---
 
@@ -49,8 +49,8 @@ page/            # Static landing (Vercel)
 
 - **Desktop cold start:** `App.tsx` navigates to `#/` (workspace hub). Demo mode uses `demoMode.ts` (`?demo=true`, session flag; cleared in Tauri when stale).  
 - **Tab sync:** active tab’s grammar/parser fields sync into `grammarStore` / `parserStore`.  
-- **Workers:** grammar derivation search, machine analysis, LR layout (`engines/parser/layout/worker.ts`).  
-- **TM watchers:** `tmDebugStore` — transient per tab, not serialized.  
+- **Workers:** grammar derivation search (`engines/grammar/…`), FA **Analyze** (`engines/machine/workers/analysis.worker.ts`), LR automaton layout (`engines/parser/layout/worker.ts`).  
+- **TM watchers:** transient per tab, not serialized in project files.  
 - **History:** `machineStore` undo/redo with bounded snapshots.
 
 ---

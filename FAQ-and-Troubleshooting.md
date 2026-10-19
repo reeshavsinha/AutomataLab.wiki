@@ -46,7 +46,7 @@ Convert grammar to **CNF** in Grammar Lab first.
 Shift/reduce or reduce/reduce conflict — try grammar refactor, **LALR(1)** / **CLR(1)**, or Earley.
 
 **LR automaton missing?**  
-Graph is hidden above ~**1500** LR states; parse tables and stepping still work.
+Graph is hidden above ~**1500** LR states (with compact/LOD tiers below that); parse tables and stepping still work.
 
 **Derivation says RESOURCE_LIMIT?**  
 Bounded search stopped — not a proof that the string is impossible for Type 0/1.

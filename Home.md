@@ -2,7 +2,7 @@
 
 **AutomataLab** is a visual workbench for formal languages: **Machine Studio**, **Grammar Lab**, and **Parser Studio**, linked by shared grammar notation and desktop file I/O.
 
-Current release line: **v5.0.0** (see [CHANGELOG](https://github.com/reeshavsinha/AutomataLab/blob/main/CHANGELOG.md)).
+Current release line: **v5.1.0** (see [CHANGELOG](https://github.com/reeshavsinha/AutomataLab/blob/main/CHANGELOG.md)). Major features shipped in **v5.0.0** remain the baseline for this line.
 
 ---
 

@@ -1,6 +1,6 @@
 # Machine Workspace Guide
 
-**Machine Studio** (`#/machine`) is the interactive canvas for drawing automata, running simulations, batch tests, conversions, and **extract** operations (FA→regex, PDA→CFG). This guide reflects **AutomataLab 5.0**.
+**Machine Studio** (`#/machine`) is the interactive canvas for drawing automata, running simulations, batch tests, conversions, and **extract** operations (FA→regex, PDA→CFG). This guide reflects **AutomataLab 5.1** (feature baseline **5.0**).
 
 ---
 
@@ -10,7 +10,7 @@
 |----------|--------|--------|
 | Finite automata | **DFA**, **NFA**, **ε-NFA** | NFA/ε-NFA expose a **computation tree** |
 | Transducers | **Mealy**, **Moore** | JSON projects only; JFLAP export has no output fields |
-| Pushdown | **DPDA**, **NPDA** | Stack top is the **last** character of `push` (JFLAP-style) |
+| Pushdown | **DPDA**, **NPDA** | JFLAP-style stack — see [Pushdown Automata](Pushdown-Automata) |
 | Turing | **TM**, **MTM** (multi-track), **LBA**, **NLBA** | Multi-tape uses `reads`/`writes`/`directions` arrays; **S** = write, stay |
 | Grammar-derived | From Grammar Lab | Type 3/2/1/0 recognizers with **bounded** search for unrestricted cases |
 
@@ -26,11 +26,11 @@ Change type from the toolbar. Switching types may invalidate transitions (e.g. P
 - **States:** **`N`** or add-state tool; **`I`** / **`F`** toggle start/accept on selection; delete with **Del**  
 - **Transitions:** drag from a state’s handle to another; click an edge to edit labels  
 - **FA:** comma-separated symbols; ε as empty or `ε`/`eps` on ε-NFA  
-- **PDA:** `read ; pop → push` (push string applied right-to-left onto the stack)  
+- **PDA:** `read ; pop → push` (leftmost symbol in `push` becomes the new stack top)  
 - **TM / LBA:** `read → write , move` with **L** / **R** / **S**; blank via configured blank symbol  
-- **Hierarchical TM:** transitions may call **submachines** (embedded in `.autolab.json`); watchers for debugging live in `tmDebugStore` (not saved in files)
+- **Hierarchical TM:** transitions may call **submachines** (embedded in `.autolab.json`); **Watch** breakpoints are per tab and not saved in project files
 
-Side panel: **Table** (transition matrix), **Tree** (nondeterministic branching), stack/tape views when applicable.
+Side panel: **δ** (transition table), **Tree** (nondeterministic branching), stack/tape views when applicable.
 
 ---
 
@@ -48,8 +48,6 @@ Side panel: **Table** (transition matrix), **Tree** (nondeterministic branching)
 
 ## 4. Conversions (Convert dialog)
 
-Registry: `src/engines/machine/conversions/index.ts`.
-
 | Mode | Examples |
 |------|-----------|
 | **Transform** | ε-removal, NFA→DFA, minimize DFA, Mealy↔Moore |
@@ -64,7 +62,7 @@ Regex and Type-3 grammar→machine use the regular pipeline. Type 0/1 targets us
 
 ## 5. Analysis (finite automata only)
 
-**Analyze** (reachability, dead states, emptiness) applies to **DFA / NFA / ε-NFA** on the desktop app, not to PDAs or TMs.
+**Analyze** (reachability, dead states, emptiness, **equivalence**, **inclusion**) applies to **DFA / NFA / ε-NFA** on the desktop app, not to PDAs or TMs.
 
 ---
 

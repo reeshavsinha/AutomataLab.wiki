@@ -14,7 +14,7 @@ Changes sync with the canvas immediately.
 
 ## Export (desktop)
 
-**File → Export** (or toolbar) includes:
+**Export** from the toolbar (desktop) includes:
 
 - **δ-table** — CSV / LaTeX (FA matrix or long-form PDA/TM)
 - **Trace** — CSV / JSON from the current run
@@ -26,7 +26,7 @@ Changes sync with the canvas immediately.
 
 ## Batch runner
 
-**Simulate → Batch…** (desktop): paste many inputs (`accept:` / `reject:` expectations, `#` comments). Runs headlessly via the same engines as interactive simulation.
+**Batch…** in the input bar (desktop): paste many inputs (`accept:` / `reject:` expectations, `#` comments). Runs headlessly via the same engines as interactive simulation.
 
 ---
 

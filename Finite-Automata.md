@@ -32,7 +32,7 @@ The engine applies **ε-closure** before each input symbol: all ε-reachable sta
 
 ## Analysis (desktop)
 
-**Reachability**, **dead states**, and **emptiness** (Analyze modal) apply to **DFA / NFA / ε-NFA** only — not to PDAs or TMs.
+**Reachability**, **dead states**, **emptiness**, **equivalence**, and **inclusion** (Analyze modal) apply to **DFA / NFA / ε-NFA** only — not to PDAs or TMs.
 
 ---
 

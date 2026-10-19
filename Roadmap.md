@@ -4,11 +4,18 @@ High-level direction for **AutomataLab**. Detailed history: **[CHANGELOG](https:
 
 ---
 
+## Shipped — v5.1.0
+
+- **Documentation:** GitHub Wiki full refresh + QA; landing page accuracy and layout; F1/F2 help aligned with current desktop chrome.
+- **Release:** Version manifests and public docs at **5.1.0** (no file-format or engine breaking changes vs v5.0.0).
+
+---
+
 ## Shipped — v5.0.0
 
 - **Three workspaces:** Machine Studio, Grammar Lab, Parser Studio (`#/machine`, `#/grammar`, `#/parser`, hub at `#/`).
 - **Chomsky-aware Grammar Lab:** regex + Types 0–3, gated tabs, bounded derivations, fundamentals copy.
-- **Parser Studio:** LL(1), LR(0), SLR(1), LALR(1), CLR(1), CYK, Earley, backtracking; LR layout tiers; graph cap ~1500 states.
+- **Parser Studio:** LL(1), LR(0), SLR(1), LALR(1), CLR(1), CYK, Earley, backtracking; LR layout tiers (~200 / ~500 LOD / 1500 cap).
 - **Machine Phase C:** MTM, NLBA, hierarchical TM, TM watchers, Mealy/Moore, grammar-derived recognizers.
 - **Extract conversions:** FA→regex, PDA→CFG; CFG→PDA round-trip metadata.
 - **Desktop UX:** Open Recent (machines + grammar/parser `.txt`), tabs onboarding, F1/F2 handbooks, computation-tree SVG export.

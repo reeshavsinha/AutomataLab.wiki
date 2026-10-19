@@ -1,6 +1,6 @@
 # Getting Started
 
-Welcome to **AutomataLab 5.0** — a desktop (Tauri) and hosted **Machine Studio** demo for automata, grammars, and parsers across the Chomsky hierarchy.
+Welcome to **AutomataLab 5.1** — a desktop (Tauri) and hosted **Machine Studio** demo for automata, grammars, and parsers across the Chomsky hierarchy.
 
 ---
 
@@ -69,7 +69,7 @@ First-time users see a short **workspace intro** modal (replay from **Help**).
 2. Ensure the machine type is **DFA** (toolbar).
 3. Press **`N`** and click the canvas twice for two states.
 4. Right-click a state → **Toggle Start**; right-click the other → **Toggle Accept** (or shortcuts **`I`** / **`F`** on a selected state).
-5. Drag from a state’s connection handle to draw transitions labeled `a` and `b` (even zeros: loop `b` on start, toggle `a` between states).
+5. Drag from a state’s connection handle to draw transitions labeled `a` and `b` (for example: loop `b` on the start state, use `a` to move between states for an even-length `a`/`b` string).
 6. Type a test string in the input bar, then **`Space`** (play) or **`S`** / **→** (step).
 
 ---

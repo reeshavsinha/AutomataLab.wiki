@@ -1,6 +1,6 @@
 # Grammar Lab Guide
 
-**Grammar Lab** (`#/grammar`) edits **regular expressions** and **Chomsky Types 0–3** grammars. Tools are **gated by format** (`grammarLabCapabilities.ts`) — CFG-only features do not run on regex-only or unrestricted grammars incorrectly.
+**Grammar Lab** (`#/grammar`) edits **regular expressions** and **Chomsky Types 0–3** grammars. Tools are **gated by format** — CFG-only features stay disabled on regex-only or unrestricted grammars with an in-UI reason.
 
 ---
 
@@ -43,7 +43,7 @@ Unavailable tabs show a short reason in the UI.
 
 - **Nullability**, **FIRST/FOLLOW** (CFG/Type 3 where enabled)  
 - **Left recursion**, **left factoring**, cycle checks (CFG tools)  
-- **Properties** panel — pedagogy tuned per type (`grammarFundamentals.ts`)
+- **Properties** panel — pedagogy tuned per Chomsky type (see **F2** Theory Handbook)
 
 ---
 

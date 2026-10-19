@@ -24,7 +24,7 @@ Switch algorithm from the toolbar; tables and simulation reset when the grammar 
 ## 2. Views
 
 - **Parse table** — Action/GOTO (LL/LR); conflict cells highlighted  
-- **LR automaton graph** — Item-set DFA; layout tiers: full detail up to ~200 states, compact to ~500, simplified to **1500**; **hidden above 1500** (tables and stepping still work)  
+- **LR automaton graph** — Item-set DFA; layout tiers: full detail up to ~**200** states, compact to ~**500**, then LOD (fewer items per state) up to **1500**; **hidden above 1500** (tables and stepping still work)  
 - **Stack / input / tree** — Current configuration and syntax tree  
 - **Timeline** — Transport controls for stepping; speed row wraps on narrow layouts  
 - **Batch** — Run many inputs without mutating the interactive session  

@@ -1,6 +1,6 @@
 # Keyboard Shortcuts
 
-Press **`?`** or **Help → Help & keyboard shortcuts** for workspace-specific lists. **`F1`** = User Manual, **`F2`** = Theory Handbook.
+Open **Help → Help & keyboard shortcuts** (or the **help** icon on the tab bar) for workspace-specific lists. **`F1`** = User Manual, **`F2`** = Theory Handbook.
 
 ---
 

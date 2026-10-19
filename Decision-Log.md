@@ -21,7 +21,7 @@ For release history see **[CHANGELOG](https://github.com/reeshavsinha/AutomataLa
 1. **Desktop hub** — cold start at workspace hub; three workspaces + file open.
 2. **Demo mode** — thin Machine Studio in browser; full app in Tauri.
 3. **Computation tree** — NFA/ε-NFA trellis merge; NPDA/NLBA true branching with caps.
-4. **LR graph scale** — tables always available; automaton graph hidden above ~1500 states.
+4. **LR graph scale** — tables always available; automaton graph uses full → compact → LOD item caps up to ~1500 states, then hides above that limit.
 
 ---
 

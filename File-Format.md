@@ -60,7 +60,7 @@ Exactly **one** `isStart: true` when `states` is non-empty.
 
 **FA:** `{ "from", "to", "symbols": ["a","b"] }` — ε: `["ε"]`, `["eps"]`, or `[""]` on ε-NFA.
 
-**PDA:** `read`, `pop`, `push` strings (stack top = last pushed symbol).
+**PDA:** `read`, `pop`, `push` strings (leftmost symbol in `push` becomes stack top; JFLAP-style).
 
 **Mealy:** `output` on transition.
 

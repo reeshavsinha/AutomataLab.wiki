@@ -10,9 +10,9 @@ LR parsers build a DFA whose states are **item sets** (rules with a dot). **View
 
 | LR states | Graph behavior |
 |-----------|----------------|
-| ≤ ~200 | Full detail |
-| ~200–500 | Compact |
-| ~500–1500 | Simplified items / spacing |
+| ≤ ~200 | Full item detail per state |
+| ~200–500 | Compact layout (up to 8 items shown per state) |
+| ~500–1500 | Compact + LOD (up to 3 items per state) |
 | > ~1500 | Graph hidden; **tables and simulation still work** |
 
 ---
