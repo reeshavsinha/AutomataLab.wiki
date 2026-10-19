@@ -1,35 +1,71 @@
 # FAQ & Troubleshooting
 
-### General
+---
+
+## General
+
 **Is AutomataLab open source?**  
-Yes — AutomataLab is released under the [MIT License](https://github.com/reeshavsinha/AutomataLab/blob/main/LICENSE).
+Yes — [MIT License](https://github.com/reeshavsinha/AutomataLab/blob/main/LICENSE).
 
-**Do I have to install the desktop app?**  
-No. There's a fully functional [web build](/simulator) that uses the exact same simulation engine. The desktop app simply adds native file dialogs and auto‑updates.
+**Do I need the desktop app?**  
+**Grammar Lab** and **Parser Studio** require the Tauri desktop build. The hosted **[Machine Studio demo](https://automata-lab-sim.vercel.app/simulator?demo=true)** is a subset (no Convert/Analyze/Export, limited types and examples).
 
-**Where are my machines and grammars saved?**  
-Locally on your filesystem. Machines are plain `.autolab.json` files. Nothing is uploaded to any cloud server.
+**Where is my data stored?**  
+On your machine. Projects are `.autolab.json` or plain `.txt` grammar files. No cloud upload.
 
-### Machine Workspace
-**My DFA crashes immediately on a specific string?**  
-That's the correct behaviour for a **partial** DFA. A DFA rejects when it has nowhere to go. AutomataLab will flag the missing transition as a *warning* in the Validation panel and offers a one‑click **Complete DFA** fix to add a trap state.
+**Why doesn’t the landing page match what I see?**  
+Hard-refresh after deploys; the demo site may cache older bundles.
 
-**My LBA is running off the tape and crashing?**  
-An LBA's head is bounded to the input region `[0, n]`. A move past either the left or right bound **halts and rejects** the string. 
+---
 
-**Why does my NFA tree look like a Trellis instead of a Tree?**  
-Because NFAs compute over a *set* of states, any non-deterministic branches that reach the exact same state at the exact same step are merged in the visualizer to prevent exponential UI clutter. Pushdown Automata (NPDA) do *not* merge because their distinct stack contents make identical states fundamentally different paths.
+## Machine Studio
 
-**How do I type $\epsilon$ on the canvas?**  
-Just leave the transition input empty, or type `eps`, `epsilon`, or `lambda`. It auto-formats instantly.
+**DFA rejects immediately on some symbols?**  
+Likely a **partial DFA** (missing transition = reject). Use **Validate → Complete DFA** for an explicit trap state.
 
-### Grammar Lab & Parser Studio
-**The CYK Parser says my grammar is invalid?**  
-The CYK dynamic programming algorithm specifically requires that your grammar is in **Chomsky Normal Form (CNF)** (i.e., rules must be `A -> BC` or `A -> a`). Go back to the Grammar Lab, click Tools, and run the automated **CNF Conversion**.
+**NFA tree looks like a trellis?**  
+By design for FA types — merged states at the same level. NPDA trees show distinct stacks.
 
-**Why does the Parse Table have red cells?**  
-Red cells indicate a conflict (either Shift/Reduce or Reduce/Reduce). This means the parser algorithm you selected (e.g., SLR(1)) is not powerful enough to deterministically parse your grammar. Try factoring your grammar to remove ambiguity or left-recursion, or select a stronger algorithm like **LALR(1)** or **CLR(1)**.
+**LBA moved past the input and rejected?**  
+LBAs cannot move the head outside the bounded region.
 
-### Bug Reports
-**I found a bug in the simulation!**  
-Formal models have countless edge cases. Please open an issue on the [GitHub Tracker](https://github.com/reeshavsinha/AutomataLab/issues) and attach your `.autolab.json` file or the raw grammar string so we can reproduce it.
+**JFLAP PDA won’t accept?**  
+AutomataLab uses **final-state** acceptance; add accept states or ε-moves from empty-stack configurations.
+
+**Simulation stuck at step limit?**  
+Increase **step limit** for TMs or simplify ε-loops on PDAs.
+
+---
+
+## Grammar Lab & Parser Studio
+
+**CYK won’t run?**  
+Convert grammar to **CNF** in Grammar Lab first.
+
+**Red cells in LR table?**  
+Shift/reduce or reduce/reduce conflict — try grammar refactor, **LALR(1)** / **CLR(1)**, or Earley.
+
+**LR automaton missing?**  
+Graph is hidden above ~**1500** LR states; parse tables and stepping still work.
+
+**Derivation says RESOURCE_LIMIT?**  
+Bounded search stopped — not a proof that the string is impossible for Type 0/1.
+
+**Open Recent opened grammar in wrong workspace?**  
+Re-save from Grammar or Parser Studio so **kind** is stored; legacy entries may default to Grammar.
+
+---
+
+## Desktop
+
+**Hub every launch?**  
+Desktop resets to **workspace hub** on cold start (by design).
+
+**Updates?**  
+Use the in-app updater banner when releases are published.
+
+---
+
+## Bugs
+
+Open an issue with steps, version, and attach `.autolab.json` or grammar text: [GitHub Issues](https://github.com/reeshavsinha/AutomataLab/issues).

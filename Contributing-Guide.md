@@ -1,70 +1,74 @@
 # Contributing Guide
 
-First off, thanks for taking the time to contribute to **AutomataLab**! 🎉 
-
-AutomataLab is a complex educational tool with three interconnected workspaces. We rely on community contributions to fix bugs, optimize parsers, and add new machine types.
+Thanks for contributing to **AutomataLab**. The project spans three workspaces and pure TypeScript engines — tests and engine purity matter.
 
 ---
 
-## 1. Development Setup
+## 1. Setup
 
-1. **Prerequisites**: Ensure you have Node.js (LTS), npm, and the Rust toolchain installed.
-2. **Clone the repository**:
-   ```bash
-   git clone https://github.com/reeshavsinha/AutomataLab.git
-   cd AutomataLab
-   ```
-3. **Install Dependencies**:
-   ```bash
-   npm install
-   ```
-4. **Run Development Server**:
-   - To run the full desktop application wrapper with hot-reloading:
-     ```bash
-     npm run tauri:dev
-     ```
-   - To run just the web frontend (faster, great for pure UI/engine work):
-     ```bash
-     npm run dev
-     ```
+**Prerequisites:** Node.js (LTS), npm, Rust (for `tauri:dev` / `tauri:build`).
 
----
-
-## 2. Core Architecture Rules
-
-If you are modifying the simulation engines (`src/engines`), you must strictly adhere to the following rule:
-
-> **The Engine must remain pure.** Do not import React, Zustand, Tauri, or DOM specific libraries inside `src/engines`. The engines must be capable of running headlessly in a Node.js environment.
-
-This guarantees that our Batch Runner, Desktop App, and Web Simulator all execute mathematically identical logic.
-
----
-
-## 3. Testing Requirements
-
-Because this is a mathematically rigorous tool, **Testing is mandatory**.
-
-AutomataLab uses **Vitest**. If you fix a bug in the LL(1) parser, or fix a transition edge-case in the Pushdown Automaton engine, you must write a unit test.
-
-To run the test suite:
 ```bash
-npm test
+git clone https://github.com/reeshavsinha/AutomataLab.git
+cd AutomataLab
+npm install
+npm run tauri:dev   # desktop
+npm run dev         # web-only UI
 ```
 
-Please ensure that `npm test` passes before submitting any Pull Requests.
+**Verify (required before PRs):**
+
+```bash
+npx tsc --noEmit
+npm test
+npm run build
+```
+
+Do not commit `internal-ref-files/`, secrets, or generated `dist/` / `src-tauri/target/`.
 
 ---
 
-## 4. Pull Request Process
+## 2. Engine purity
 
-1. **Branch Naming**: Use descriptive branch names (e.g., `fix/ll1-epsilon-bug`, `feat/new-graph-layout`).
-2. **Commit Messages**: Write clear, imperative commit messages.
-3. **Description**: Fill in the provided PR template. Explain exactly what you changed and why.
-4. **Visuals**: If your PR modifies the React Flow canvas, the Grammar Lab UI, or the Parser Studio tables, **please include screenshots or GIFs** demonstrating the changes.
+> Do **not** import React, Zustand, Tauri, or DOM APIs inside `src/engines/**`.
 
-## 5. Reporting Bugs
+Engines must run headlessly in Vitest and in workers. UI bridges live in `src/components`, `src/hooks`, and `src/store`.
 
-If you find an issue but aren't ready to submit a PR:
-- Check the issue tracker to see if the bug has already been reported.
-- Provide clear steps to reproduce the bug.
-- If the bug occurs during simulation, provide the exact `.autolab.json` file or the exact Grammar string that caused the failure.
+**Capability routing:** extend `src/engines/machine/core/capabilities.ts` before exposing new machine types in the UI or file loader.
+
+**Conversions:** register in `src/engines/machine/conversions/index.ts`.
+
+---
+
+## 3. Tests
+
+- **Vitest:** `npm test` (all), `npm test -- path/to/file.test.ts` (one file)  
+- Add or update tests for engine and conversion changes — do not weaken tests to pass CI  
+- Manual scratch scripts live under `tests/manual/` (not CI)
+
+---
+
+## 4. Pull requests
+
+1. Branch from `main` (e.g. `feat/…`, `fix/…`, `wip/…`).  
+2. Imperative commit subject; optional body with **why**.  
+3. Describe behavior change; attach screenshots for UI/canvas/table changes.  
+4. Ensure verify commands pass.
+
+Use GitHub Issues for bugs — include repro steps and a minimal `.autolab.json` or grammar snippet when possible.
+
+---
+
+## 5. Documentation
+
+- User-facing wiki: this repository’s **[GitHub Wiki](https://github.com/reeshavsinha/AutomataLab/wiki)**  
+- Release history: **`CHANGELOG.md`**  
+- In-app F1/F2: `src/content/` and modals in `src/components/layout/`
+
+When you change behavior, update the relevant wiki page or in-app help in the same PR when practical.
+
+---
+
+## 6. Landing page
+
+Static site under `page/`. Preview: `npm run build` then `npx vite preview` → `/page/`.

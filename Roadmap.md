@@ -1,36 +1,41 @@
 # Roadmap
 
-AutomataLab's goal is to grow from an automata simulator into a complete **visual learning environment for computational theory**. This page tracks what's shipped and what's planned. For the detailed per‑release history, see the **[Changelog](https://github.com/reeshavsinha/AutomataLab/blob/main/CHANGELOG.md)**.
+High-level direction for **AutomataLab**. Detailed history: **[CHANGELOG](https://github.com/reeshavsinha/AutomataLab/blob/main/CHANGELOG.md)**.
 
-## Shipped
+---
 
-### v4.x — algorithms & export ✅
-- **NFA → DFA conversion** (subset construction) and **DFA minimisation**.
-- **Image export** of the diagram as **PNG / SVG**.
-- Step player, ε-inserter, and improved edge routing.
+## Shipped — v5.0.0
 
-### v3.0.0 — the Chomsky hierarchy is complete ✅
-- **Turing Machines** and **Linear‑Bounded Automata** with a live tape panel, reject states, a configurable blank symbol, and a step‑limit loop guard.
-- **Multi‑tape** Turing machines.
-- **Transition (δ) table** editor.
-- **Data export** — transition table (CSV/LaTeX), trace (CSV/JSON), computation tree (JSON), definition (JSON).
-- **Batch / test‑suite runner** with `accept:` / `reject:` expectations.
-- **Declared stack/tape alphabets (Γ)** and a **Complete DFA** quick‑fix.
-- **Honest computation trellis** for NFA/ε‑NFA, a **canvas tool palette**, an **accessibility pass**, and large‑input **performance** work.
+- **Three workspaces:** Machine Studio, Grammar Lab, Parser Studio (`#/machine`, `#/grammar`, `#/parser`, hub at `#/`).
+- **Chomsky-aware Grammar Lab:** regex + Types 0–3, gated tabs, bounded derivations, fundamentals copy.
+- **Parser Studio:** LL(1), LR(0), SLR(1), LALR(1), CLR(1), CYK, Earley, backtracking; LR layout tiers; graph cap ~1500 states.
+- **Machine Phase C:** MTM, NLBA, hierarchical TM, TM watchers, Mealy/Moore, grammar-derived recognizers.
+- **Extract conversions:** FA→regex, PDA→CFG; CFG→PDA round-trip metadata.
+- **Desktop UX:** Open Recent (machines + grammar/parser `.txt`), tabs onboarding, F1/F2 handbooks, computation-tree SVG export.
+- **Hosted demo boundary** documented and enforced in `demoMode.ts`.
 
-### v2.x — pushdown automata & UX ✅
-- **DPDA / NPDA** with a live stack panel and the **computation‑tree viewer**.
-- Undo/redo, light/dark themes, toasts, onboarding, ELK auto‑layout, redesigned file controls, and an unsaved‑changes guard.
+---
 
-### v1.x — foundation ✅
-- **DFA / NFA / ε‑NFA** design and simulation, interactive canvas, multi‑tab editing, file save/load, real‑time validation, execution history, and working over‑the‑air auto‑updates.
+## Shipped — earlier major lines
 
-## Planned
+- **v4.x:** Conversions registry, analysis on FA, JFLAP `.jff`, batch/export hardening, menu bar / frameless Tauri chrome.
+- **v3.x:** TM, LBA, multi-tape, δ-table, batch runner, trellis honesty, tape UX.
+- **v2.x:** PDA/NPDA, computation tree, undo, themes, ELK layout.
+- **v1.x:** FA family, canvas, tabs, Tauri shell.
 
-### Analytical & educational tools
-- **Regex integration** — generate an NFA/DFA from a regular expression (and ideally back).
+---
 
-### Visual exports & reach
-- Continued **web‑version parity**, leveraging the UI‑independent engine.
+## Ongoing / community-driven
 
-> Have an idea or a request? Open an issue on the [tracker](https://github.com/reeshavsinha/AutomataLab/issues).
+Improvements land via [GitHub Issues](https://github.com/reeshavsinha/AutomataLab/issues) and PRs. Themes that often come up:
+
+- Stronger graph layout for very large LR automata (export-quality).
+- Further teaching workflows (assignments, packaged examples).
+- Wiki and in-app help staying aligned with each release.
+
+---
+
+## Not planned as product goals
+
+- Cloud accounts or syncing user machines to a server.
+- Committing internal reference docs to the public repo (project uses local `.ctx/` for agent context only).

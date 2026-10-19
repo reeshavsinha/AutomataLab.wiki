@@ -1,58 +1,47 @@
-# Turing Machines (TM) & LBA
+# Turing Machines, MTM, and LBA
 
-AutomataLab provides a fully interactive Turing Machine simulator that supports both standard single-tape/multi-tape Turing Machines (TM) and Linear Bounded Automata (LBA).
-
----
-
-## 1. Turing Machine Operations
-
-### Defining TM Transitions
-When you connect two states, the Transition Editor asks for three operations:
-1. **Read:** The symbol to read from the tape under the head.
-2. **Write:** The symbol to write over the current cell.
-3. **Move:** The direction to move the head. Select `L` (Left), `R` (Right), or `S` (Stay/Stationary).
-
-On the canvas, this transition will render as `0 → 1, R`.
-
-### Multi-Tape Turing Machines
-AutomataLab supports multi-tape TMs! 
-1. In the toolbar, change **Tape Count** to a number greater than 1 (e.g., `3`).
-2. The transition editor will now expand to require an array of reads, writes, and directions for every tape simultaneously.
-3. The transition will render compactly on the canvas as: `a → b, R | _ → c, L | ...`
+Machine Studio supports **TM** (single- or multi-tape), **MTM** (multi-track), **LBA**, and **NLBA** (nondeterministic LBA with computation tree).
 
 ---
 
-## 2. Linear Bounded Automaton (LBA)
+## Transitions
 
-An LBA is a restricted Turing Machine where the tape head is physically bounded to the length of the initial input string. 
+Single-tape: **`read → write , move`** with **L**, **R**, or **S** (stay). Blank matches the machine’s configured blank symbol.
 
-### The End-Markers
-In standard theory, an LBA uses left and right end-markers to prevent the head from moving infinitely. In AutomataLab, these are visually represented as `⊢` (Left Bound) and `⊣` (Right Bound).
+**Multi-tape / MTM:** parallel arrays `reads`, `writes`, `directions` — one triple per track. Set **tape count** in the toolbar (TM types).
 
-If the LBA head attempts to move left of `⊢` or right of `⊣`, the simulation immediately **halts and rejects** the string.
-
----
-
-## 3. The Tape Visualizer
-
-When you run a TM or LBA, the bottom panel expands to show the **Infinite Tape View** (or the bounded array for an LBA).
-- The tape cells animate smoothly as the read/write head moves.
-- Multi-tape machines will stack $N$ separate tapes vertically, each with its own independent animated read/write head.
-
-### Blank Symbols
-By default, the blank symbol is `_`. You can customize the global blank symbol (e.g., to `B`, `␣`, or `blank`) in the machine toolbar settings. When defining transitions, if you want to explicitly check for a blank cell, type the exact character you set in the toolbar.
+**Hierarchical TM:** transitions may call **submachines** embedded in `.autolab.json` under `submachines` (deterministic child TMs only).
 
 ---
 
-## 4. Acceptance & Rejection
+## Tape and bounds
 
-Unlike Finite Automata which must consume the entire input to accept, a Turing Machine can halt at any time.
+- **TM:** sparse infinite tape; the UI shows a sliding window around the head.
+- **LBA / NLBA:** head is confined to the input region (with standard end-of-input blank). Moves past bounds **reject**.
+- **Step limit** (default 10,000, configurable) stops infinite loops with status **stuck** — not a proof of non-acceptance.
 
-- **Acceptance:** A TM accepts instantly the moment it enters *any* Accept State, regardless of where the tape head is or what is left on the tape.
-- **Rejection (Crash):** A TM rejects if it reads a symbol for which no outgoing transition is defined (it crashes).
-- **Explicit Reject States:** AutomataLab introduces an explicit `Reject` toggle in the state context menu. A reject state has a distinct red double-ring. If the TM enters this state, it halts and rejects instantly.
-- **Infinite Loop Guard:** Since TMs are Turing-complete, they can run forever. AutomataLab guards against freezing your browser by enforcing a `stepLimit` (default 10,000 steps). If the TM hits this limit, the execution stops with a warning. You can increase this limit in the toolbar.
+**TM watchers** (desktop debugger): optional breakpoints evaluated before automatic steps; manual step forward skips them. Not saved in project files.
 
-## See Also
-- [Machine Workspace Guide](Machine-Workspace-Guide)
-- [Transition Table & Data Tools](Transition-Table-and-Data-Tools)
+---
+
+## Acceptance and reject
+
+- Entering an **accept** state halts as accepted (input need not be fully “consumed” in the FA sense).
+- **Reject** states (red double ring) halt as rejected.
+- No applicable transition from a non-accept state → **rejected** (trap).
+
+---
+
+## NLBA
+
+Like NFA for tapes: multiple heads/configurations; **computation tree** and exports include tape snapshots in labels where applicable.
+
+---
+
+## Grammar-derived recognizers
+
+Type **0** and **1** grammars from Grammar Lab can be compiled to bounded recognizers in Machine Studio (not a universal small TM). Search outcomes follow grammar derivation limits (`RESOURCE_LIMIT`, etc.).
+
+---
+
+**See also:** [Transition Table & Data Tools](Transition-Table-and-Data-Tools) · [Machine Workspace Guide](Machine-Workspace-Guide)

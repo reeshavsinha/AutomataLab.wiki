@@ -1,97 +1,83 @@
 # Grammar Lab Guide
 
-The **Grammar Lab** is AutomataLab's dedicated environment for defining, analyzing, and transforming Context-Free Grammars (CFGs). It provides real-time mathematical diagnostics, derivation tree exploration, and automatic conversions.
+**Grammar Lab** (`#/grammar`) edits **regular expressions** and **Chomsky Types 0–3** grammars. Tools are **gated by format** (`grammarLabCapabilities.ts`) — CFG-only features do not run on regex-only or unrestricted grammars incorrectly.
 
 ---
 
-## 1. Defining a Grammar
+## 1. Formats
 
-You can define your grammar in the **Grammar Editor Panel** on the left. AutomataLab supports two modes of editing:
+AutomataLab classifies input as:
 
-### Grouped Productions View
-This is the standard view where multiple right-hand sides for the same non-terminal are separated by the pipe character (`|`).
+| Format | Typical syntax | Machine targets (toolbar) |
+|--------|----------------|---------------------------|
+| **REGEX** | Regular expression | Type-3 / FA pipelines |
+| **TYPE_3** | Right-linear / regular grammar | DFA-family recognizers |
+| **TYPE_2** | Context-free (CFG) | CFG→PDA, Parser Studio |
+| **TYPE_1** | Context-sensitive | Bounded recognizer |
+| **TYPE_0** | Unrestricted | Bounded search recognizer |
 
-```text
-E -> E + T | T
-T -> T * F | F
-F -> ( E ) | id
-```
+Arrows: `->`, `::=`, `→`, or `:`. Epsilon: `ε` or `eps`. The editor shares syntax with Parser Studio (see **F1** User Manual → Grammar syntax table).
 
-### Numbered (Flat) Productions View
-This view separates every alternative into its own numbered rule. This format is essential when you later move to the **Parser Studio**, as algorithms like LR parsing refer to specific numbered production rules for reductions.
-
-```text
-1: E -> E + T
-2: E -> T
-3: T -> T * F
-4: T -> F
-5: F -> ( E )
-6: F -> id
-```
-
-### Syntax & Arrow Conventions
-The Grammar Lab's parser is highly flexible. It natively supports multiple "arrow" operators for production rules:
-- `->` (Standard text arrow)
-- `::=` (BNF-style)
-- `→` (Unicode arrow)
-- `:` (Colon style)
-
-**Important Constraints:**
-- The left-hand side (LHS) must be a single non-terminal (starting with a capital letter).
-- To represent the empty string (epsilon), use the symbol `ε` or type `eps`. AutomataLab will automatically format `eps` to `ε`.
-- Terminals and non-terminals are split by whitespace. E.g., `id` is a single terminal, while `i d` represents two separate terminals.
-- *Note: the `=>` arrow was intentionally removed to reserve it for semantic derivations.*
+**Send to Parser Studio** or **build machine target** without retyping rules.
 
 ---
 
-## 2. Real-Time Diagnostics
+## 2. Tabs and availability
 
-As you type, AutomataLab continuously analyzes your grammar and displays the results in the middle panel.
+| Tab | REGEX | Type 3 | Type 2 | Type 1 / 0 |
+|-----|-------|--------|--------|------------|
+| Properties | ✓ | ✓ | ✓ | ✓ (format-specific copy) |
+| Sampler | ✓ | ✓ | ✓ | ✓ (bounded) |
+| Derivations | — | ✓* | ✓ | ✓ (bounded) |
+| Transformations (CNF/GNF, …) | — | partial | ✓ | — |
+| FIRST / FOLLOW | — | ✓ | ✓ | — |
+| Ambiguity / Problems | — | ✓ | ✓ | — |
 
-### Nullable Symbols
-The lab identifies all non-terminals that can ultimately derive the empty string ($\epsilon$).
+\*Type 3 uses grammar rewrite rules where applicable.
 
-### FIRST & FOLLOW Sets
-AutomataLab automatically computes the **FIRST** and **FOLLOW** sets for every symbol in your grammar.
-- **FIRST($X$):** The set of terminals that begin strings derived from $X$.
-- **FOLLOW($X$):** The set of terminals that can appear immediately to the right of $X$ in some sentential form.
-
-These sets are mathematically crucial for predictive parsing and are utilized by the LL(1) algorithm in the Parser Studio.
-
-### Grammar Properties Matrix
-The diagnostics panel evaluates your grammar against several formal properties:
-- **Left Recursive:** Detects direct or indirect left recursion (fatal for LL parsers).
-- **Left Factored:** Checks if multiple rules share common prefixes.
-- **Cycle Free:** Detects infinite derivation loops like `A -> B` and `B -> A`.
-- **Epsilon Free:** Checks if the grammar produces $\epsilon$ rules.
+Unavailable tabs show a short reason in the UI.
 
 ---
 
-## 3. Ambiguity & Derivation Testing
+## 3. Diagnostics and properties
 
-### Ambiguity Detection
-A grammar is ambiguous if a single string has more than one valid leftmost derivation (or multiple parse trees). You can enter a test string in the **Derivation Input Bar**. AutomataLab will attempt to generate a derivation tree. 
-If it discovers multiple unique trees for the same input, it will flag the grammar as **Ambiguous** and display the conflicting derivation paths side-by-side to help you identify the flaw.
-
-### Generating Parse Trees
-When a valid string is entered, the **Syntax Tree Panel** will render the hierarchical derivation tree, allowing you to visually trace how the non-terminals expanded into your input tokens.
+- **Nullability**, **FIRST/FOLLOW** (CFG/Type 3 where enabled)  
+- **Left recursion**, **left factoring**, cycle checks (CFG tools)  
+- **Properties** panel — pedagogy tuned per type (`grammarFundamentals.ts`)
 
 ---
 
-## 4. Grammar Transformations
+## 4. Derivations (Types 0–3)
 
-AutomataLab provides automated algorithms to transform your CFG into specific normal forms. These are accessible via the **Tools** menu above the diagnostics panel.
+Interactive search reports explicit outcomes:
 
-### Chomsky Normal Form (CNF)
-Transforms the grammar such that every production is of the form:
-$A \rightarrow BC$  or  $A \rightarrow a$
-(where $A, B, C$ are non-terminals, and $a$ is a terminal). 
-This conversion step is required before running the **CYK Algorithm** in the Parser Studio.
+- **FOUND** — derivation within limits  
+- **NOT_FOUND_WITHIN_LIMIT** — no derivation found in the search bound (not a proof of non-membership)  
+- **RESOURCE_LIMIT** — pruned by depth/length/nodes/time (inconclusive)  
+- **CANCELLED** — user stopped the worker  
 
-### Greibach Normal Form (GNF)
-*(Advanced Feature)* Transforms the grammar such that every right-hand side begins with exactly one terminal symbol, optionally followed by any number of non-terminals.
+Type 0/1 searches are intentionally bounded; treat `RESOURCE_LIMIT` as “unknown within budget,” not rejection.
 
 ---
 
-## Next Steps
-Once your grammar is polished and unambiguous, switch over to the **[Parser Studio](Parser-Studio-Guide)** to automatically generate Parse Tables and simulate token processing!
+## 5. Transforms
+
+On **Type 2/3** CFG input: **CNF**, **GNF**, and related normal-form tools in the **Transformations** tab. Use CNF before **CYK** in Parser Studio.
+
+---
+
+## 6. Conversions involving grammars
+
+- **CFG → PDA** (Machine Studio Convert): builds an NPDA; may store source `grammarText` for round-trip **PDA → CFG** extract  
+- **Regex → NFA** and Type-3 → machine: Thompson + subset + minimization path for regex; grammar targets per capabilities  
+- **PDA → CFG** extract: triplet construction after `pdaNormalize`; PDAs from CFG→PDA may return embedded grammar text instead of a fresh triplet (intentional round-trip)
+
+---
+
+## 7. Saving
+
+Desktop: **Save** grammar as **`.txt`** (plain grammar text). **Open Recent** labels **(Grammar)** vs **(Parser)** when saved from each workspace.
+
+---
+
+**Next:** [Parser Studio Guide](Parser-Studio-Guide) · [Machine Workspace Guide](Machine-Workspace-Guide)

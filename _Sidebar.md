@@ -7,7 +7,7 @@
 - [Keyboard Shortcuts](Keyboard-Shortcuts)
 - [FAQ & Troubleshooting](FAQ-and-Troubleshooting)
 
-**Machine Workspace**
+**Machine Studio**
 - [Workspace Overview](Machine-Workspace-Guide)
 - [Finite Automata](Finite-Automata)
 - [Pushdown Automata](Pushdown-Automata)
@@ -15,13 +15,13 @@
 - [Transition Table & Data Tools](Transition-Table-and-Data-Tools)
 
 **Grammar Lab**
-- [Lab Overview](Grammar-Lab-Guide)
+- [Lab overview](Grammar-Lab-Guide)
 - [Context-Free Grammars](Context-Free-Grammars)
 - [Mathematical Properties](Mathematical-Properties)
 - [Grammar Transformations](Grammar-Transformations)
 
 **Parser Studio**
-- [Studio Overview](Parser-Studio-Guide)
+- [Studio overview](Parser-Studio-Guide)
 - [Top-Down Parsing (LL)](Top-Down-Parsing)
 - [Bottom-Up Parsing (LR)](Bottom-Up-Parsing)
 - [General Parsing (CYK & Earley)](General-Parsing)

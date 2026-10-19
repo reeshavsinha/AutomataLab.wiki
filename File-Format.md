@@ -1,132 +1,100 @@
 # File Format Specification
 
-AutomataLab saves and loads machines using a single, self-contained JSON object with the extension **`.autolab.json`**. The format is intentionally designed to be human-readable, easily parsed by external scripts, and strictly **backward compatible**. New fields are always additive and optional.
+AutomataLab uses **JSON projects** (`.autolab.json`), **plain-text grammars** (`.txt`), and **JFLAP** (`.jff`) interchange for machines.
 
 ---
 
-## 1. Top-Level Object
+## 1. `.autolab.json` (machines & tab projects)
 
-Every `.autolab.json` file contains a single JSON object.
+- **Extension:** `.autolab.json` (also accepted: `.json` in save dialog)  
+- **Format version:** numeric `version` field (current major **2**; loader accepts legacy `"1.0.0"` strings)  
+- **Metadata:** `workspaceType` derived from `type` on save  
+
+### Top-level `type` values
+
+`DFA` | `NFA` | `ENFA` | `MEALY` | `MOORE` | `DPDA` | `NPDA` | `TM` | `MTM` | `LBA` | `NLBA` | `CFG` | `CSG` | `UG` | `CFG_PARSER`
+
+Graph machines require `states[]` and `transitions[]`. Grammar/parser tabs store `grammarText`, `grammarFormat`, and parser fields on the same schema where applicable.
+
+### Common fields
 
 ```jsonc
 {
-  "type": "DFA",              // Enum: "DFA"|"NFA"|"ENFA"|"DPDA"|"NPDA"|"TM"|"LBA"
-  "name": "My Machine",       // Optional: Display name
-  "language": "...",          // Optional: A free-text description of the machine
-  
-  // Formal Definition Sets (Optional, but used for strict validation)
-  "alphabet": ["a", "b"],     // Input alphabet Σ
-  "stackAlphabet": ["X", "Y"],// Stack alphabet Γ (DPDA/NPDA only)
-  "tapeAlphabet": ["0", "1"], // Tape alphabet Γ (TM/LBA only)
-  
-  // Graph Data
-  "states": [ ... ],          // Required: Array of State objects
-  "transitions": [ ... ],     // Required: Array of Transition objects
-  
-  // Turing Machine Specifics
-  "blankSymbol": "_",         // Default "_"
-  "stepLimit": 10000,         // Loop guard for execution (default 10000)
-  "tapeCount": 1              // Number of tapes (default 1)
+  "version": 2,
+  "type": "DFA",
+  "name": "My Machine",
+  "alphabet": ["a", "b"],
+  "states": [ /* see below */ ],
+  "transitions": [ /* see below */ ],
+  "blankSymbol": "_",
+  "tapeCount": 1,
+  "stepLimit": 10000,
+  "submachines": { /* TM only: nested machine objects */ },
+  "grammarText": "...",      // CFG→PDA round-trip, grammar tabs
+  "grammarFormat": "TYPE_2",
+  "parserAlgorithm": "LL1",
+  "parserInput": "id + id"
 }
 ```
+
+**Limits (loader):** ≤10 MB file, ≤5000 states, ≤20000 transitions, submachine nesting depth ≤16.
+
+### States
+
+```jsonc
+{
+  "id": "q0",
+  "label": "q0",
+  "x": 0, "y": 0,
+  "isStart": true,
+  "isAccept": false,
+  "isReject": false,   // TM/LBA optional
+  "output": "1",       // Moore optional
+  "isText": false
+}
+```
+
+Exactly **one** `isStart: true` when `states` is non-empty.
+
+### Transitions
+
+**FA:** `{ "from", "to", "symbols": ["a","b"] }` — ε: `["ε"]`, `["eps"]`, or `[""]` on ε-NFA.
+
+**PDA:** `read`, `pop`, `push` strings (stack top = last pushed symbol).
+
+**Mealy:** `output` on transition.
+
+**TM / LBA (single tape):** `read`, `write`, `direction` (`L`|`R`|`S`).
+
+**Multi-track (`MTM`, multi-tape `TM`):** parallel arrays `reads`, `writes`, `directions`.
+
+**Hierarchical TM:** `submachineId` on a transition; child definitions under `submachines`.
 
 ---
 
-## 2. State Objects
+## 2. Grammar and parser `.txt`
 
-States represent the nodes in the React Flow graph. They contain both formal logical data and visual layout data.
+Plain **grammar source** only (no JSON wrapper). Saved from Grammar Lab or Parser Studio on desktop.
 
-```jsonc
-{ 
-  "id": "q0",               // Unique string. Transitions reference this.
-  "label": "Start State",   // Visual label (can be different from ID)
-  "isStart": true,          // Exactly ONE state in the array must be true
-  "isAccept": false,        // True if this is an accepting/final state
-  
-  // UI Data
-  "x": 80,                  // Canvas X coordinate
-  "y": 160,                 // Canvas Y coordinate
-  
-  // Advanced
-  "isReject": false,        // TM/LBA only: immediate halt-and-reject
-  "isText": false           // True if this is just a floating text note
-}
-```
+- **Grammar Lab** saves with kind **grammar** in Open Recent.  
+- **Parser Studio** saves with kind **parser**.  
+- Opening a legacy recent entry without `kind` may default to Grammar until re-saved.
 
 ---
 
-## 3. Transition Objects
+## 3. JFLAP `.jff`
 
-Transitions are the edges connecting the states. Their structure depends entirely on the top-level `"type"` of the machine.
-
-### Finite Automata (DFA, NFA, $\epsilon$-NFA)
-FA transitions define an array of `symbols`.
-
-```jsonc
-{ 
-  "id": "t1", 
-  "from": "q0", 
-  "to": "q1", 
-  "symbols": ["a", "b"] // Fires on 'a' or 'b'
-}
-```
-*Note: For an $\epsilon$-transition (ENFA only), use `["ε"]`, `["eps"]`, or `[""]`.*
-
-### Pushdown Automata (DPDA, NPDA)
-PDA transitions use `read`, `pop`, and `push` strings. They ignore the `symbols` array.
-
-```jsonc
-{ 
-  "id": "t2", 
-  "from": "q0", 
-  "to": "q1", 
-  "symbols": [], 
-  "read": "a",          // Input token to consume. "" means ε.
-  "pop": "X",           // Stack token to pop. "" means ε.
-  "push": "YZ"          // Tokens to push. 
-}
-```
-**Important Note on PDA Pushes:** 
-The `push` string is parsed dynamically based on the `"stackAlphabet"`. If your stack alphabet contains multi-character tokens (e.g., `["id", "+"]`), and you set `"push": "id+"`, AutomataLab intelligently parses it into the tokens `["id", "+"]` and pushes them. The first token in the string is placed at the **top** of the stack.
-
-### Turing Machines (TM, LBA)
-TM transitions use `read`, `write`, and `direction`.
-
-```jsonc
-{ 
-  "id": "t3", 
-  "from": "q0", 
-  "to": "q1", 
-  "symbols": [], 
-  "read": "0", 
-  "write": "1", 
-  "direction": "R"      // "L" (Left), "R" (Right), or "S" (Stay)
-}
-```
-
-#### Multi-Tape Turing Machines
-If `"tapeCount" > 1`, transitions use array-based variants:
-
-```jsonc
-{ 
-  "id": "t4", 
-  "from": "q0", 
-  "to": "q1", 
-  "symbols": [], 
-  "reads": ["a", "_"], 
-  "writes": ["a", "X"], 
-  "directions": ["R", "L"] 
-}
-```
+Import/export for classic automata types via `src/utils/jflap.ts`. **Mealy/Moore** lack portable JFLAP output fields — use `.autolab.json` for transducers.
 
 ---
 
-## 4. Full Example: Minimal DFA
+## 4. Minimal DFA example
 
 ```json
 {
+  "version": 2,
   "type": "DFA",
-  "name": "Ends with 'a'",
+  "name": "Ends with a",
   "alphabet": ["a", "b"],
   "states": [
     { "id": "q0", "label": "q0", "isStart": true, "isAccept": false, "x": 0, "y": 0 },
@@ -135,8 +103,13 @@ If `"tapeCount" > 1`, transitions use array-based variants:
   "transitions": [
     { "id": "e1", "from": "q0", "to": "q1", "symbols": ["a"] },
     { "id": "e2", "from": "q0", "to": "q0", "symbols": ["b"] },
-    { "id": "e3", "from": "q1", "to": "q1", "symbols": ["a"] },
-    { "id": "e4", "from": "q1", "to": "q0", "symbols": ["b"] }
+    { "id": "e3", "from": "q1", "to": "q1", "symbols": ["a", "b"] }
   ]
 }
 ```
+
+---
+
+## 5. Compatibility
+
+v4.x machine JSON generally loads in v5. New fields are additive. Re-save to pick up `version: 2` and current metadata.
